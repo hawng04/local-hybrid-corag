@@ -1,11 +1,22 @@
-streamlit==1.41.1
-langchain==0.3.16
-langchain-community==0.3.16
-faiss-cpu==1.9.0
+# Tầng giao diện
+streamlit>=1.41.1
+
+# Tầng điều phối AI
+langchain>=0.3.16
+langchain-community>=0.3.16
+langchain-text-splitters
+
+# Tầng dữ liệu & Vector
+faiss-cpu
 sentence-transformers
 huggingface_hub
+
+# Tầng xử lý tài liệu (PDF & DOCX)
 pdfplumber
 pypdf
+python-docx
+
+# Thư viện hỗ trợ tính toán
 numpy
 pandas
 torch

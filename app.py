@@ -5,55 +5,66 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.llms import Ollama
 
-# 1. Cấu hình giao diện (Presentation Layer) [cite: 122]
+# --- TẦNG HIỂN THỊ (Presentation Layer) --- 
 st.set_page_config(page_title="SmartDoc AI", layout="wide")
 st.title("🤖 SmartDoc AI - Intelligent Document Q&A")
 
-# 2. Khởi tạo Models (Model Layer) [cite: 134, 135]
+# --- TẦNG MÔ HÌNH (Model Layer) ---
 @st.cache_resource
-def load_models():
-    # Sử dụng paraphrase-multilingual-mpnet-base-v2 cho tiếng Việt [cite: 195, 202]
+def init_models():
+    # Sử dụng MPNet cho tiếng Việt (768 chiều) 
     embedder = HuggingFaceEmbeddings(
-        model_name="sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-        model_kwargs={'device': 'cpu'}
+        model_name="sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
     )
-    # Kết nối với Qwen2.5 qua Ollama [cite: 224]
+    # Kết nối với Qwen2.5 qua Ollama
     llm = Ollama(model="qwen2.5:7b", temperature=0.7)
     return embedder, llm
 
-embedder, llm = load_models()
+embedder, llm = init_models()
 
-# 3. Sidebar - Nơi Thành viên 2 & 4 sẽ phát triển thêm [cite: 389, 595]
+# --- TẦNG ỨNG DỤNG (Application Layer) --- 
 with st.sidebar:
-    st.header("Cài đặt & Lịch sử")
-    uploaded_file = st.file_uploader("Tải lên tài liệu PDF", type="pdf") [cite: 410]
+    st.header("📁 Quản lý tài liệu")
+    uploaded_file = st.file_uploader("Tải lên PDF", type="pdf") 
+    
+    # Nơi Thành viên 2 sẽ thêm nút "Clear History" 
+    if st.button("Xóa lịch sử"):
+        st.session_state.messages = []
 
-# 4. Logic xử lý (Application Layer) [cite: 126, 140]
+# Xử lý file khi người dùng upload
 if uploaded_file:
-    # Lưu tạm file và xử lý
-    with open("temp.pdf", "wb") as f:
-        f.write(uploaded_file.getbuffer())
-    
-    # Bước này Thành viên 3 sẽ tối ưu hóa (thêm DOCX, citation) [cite: 587, 609]
-    loader = PDFPlumberLoader("temp.pdf") [cite: 161]
-    docs = loader.load()
-    
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100) [cite: 173, 174, 176]
-    chunks = text_splitter.split_documents(docs)
-    
-    # Tạo Vector Store (Data Layer) [cite: 130, 213]
-    vector_store = FAISS.from_documents(chunks, embedder)
-    st.success("Đã xử lý tài liệu xong!")
+    with st.spinner("Đang phân tích tài liệu..."):
+        # 1. Load PDF 
+        with open("temp.pdf", "wb") as f:
+            f.write(uploaded_file.getbuffer())
+        loader = PDFPlumberLoader("temp.pdf")
+        data = loader.load()
 
-    # 5. Khu vực hỏi đáp [cite: 510]
-    user_query = st.text_input("Nhập câu hỏi của bạn về tài liệu:")
-    if user_query:
-        # Tìm kiếm và trả lời [cite: 149]
-        docs_relevant = vector_store.similarity_search(user_query, k=3) [cite: 219]
-        context = "\n".join([d.page_content for d in docs_relevant])
-        
-        # Prompt mẫu hỗ trợ tiếng Việt [cite: 240, 242]
-        prompt = f"Sử dụng ngữ cảnh sau để trả lời: {context}\n\nCâu hỏi: {user_query}"
-        response = llm.invoke(prompt)
-        st.write("### Trả lời:")
-        st.write(response)
+        # 2. Split text (Thành viên 4 có thể tùy chỉnh thông số ở đây) 
+        text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
+        chunks = text_splitter.split_documents(data)
+
+        # 3. Vector Store (Data Layer)
+        vector_store = FAISS.from_documents(chunks, embedder)
+        st.success("Tài liệu đã sẵn sàng!")
+
+# --- KHU VỰC HỎI ĐÁP ---
+user_input = st.text_input("Đặt câu hỏi về tài liệu:")
+
+if user_input and uploaded_file:
+    # 1. Tìm kiếm đoạn văn liên quan (Top k=3) 
+    docs = vector_store.similarity_search(user_input, k=3)
+    context = "\n".join([d.page_content for d in docs])
+
+    # 2. Xử lý đa ngôn ngữ (Prompt Engineering) 
+    vietnamese_chars = 'áàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵđ'
+    is_vn = any(c in user_input.lower() for c in vietnamese_chars) 
+
+    if is_vn:
+        prompt = f"Ngữ cảnh: {context}\n\nCâu hỏi: {user_input}\nTrả lời bằng tiếng Việt:" 
+    else:
+        prompt = f"Context: {context}\n\nQuestion: {user_input}\nAnswer:" 
+
+    # 3. LLM Inference 
+    response = llm.invoke(prompt)
+    st.markdown(f"**Trả lời:**\n{response}")
