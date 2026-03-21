@@ -6,6 +6,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_ollama import OllamaLLM
+from modules.loader import load_and_clean_document
 
 # --- TẦNG HIỂN THỊ ---
 st.set_page_config(page_title="SmartDoc AI", layout="wide")
@@ -62,14 +63,16 @@ with st.sidebar:
     if uploaded_file:
         file_id = uploaded_file.name
         if file_id not in st.session_state.sessions:
-            with st.spinner("Đang phân tích tài liệu mới..."):
-                # Lưu file tạm
-                with open("temp.pdf", "wb") as f:
-                    f.write(uploaded_file.getbuffer())
+           with st.spinner("Đang phân tích tài liệu mới..."):
+                # Gọi hàm xử lý từ module bên ngoài
+                data = load_and_clean_document(uploaded_file)
                 
-                # Xử lý nạp dữ liệu
-                loader = PDFPlumberLoader("temp.pdf")
-                data = loader.load()
+                if not data:
+                    st.error("Hệ thống chỉ hỗ trợ định dạng PDF và DOCX!")
+                    st.stop()
+                
+                # Chia nhỏ văn bản (Phần code bên dưới giữ nguyên)
+                text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
                 
                 # Chia nhỏ văn bản
                 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
@@ -82,9 +85,9 @@ with st.sidebar:
                     "messages": [],
                     "vector_store": v_store
                 }
-            st.session_state.active_id = file_id
-            st.success("Đã thêm vào danh sách chat!")
-            st.rerun()
+                st.session_state.active_id = file_id
+                st.success("Đã thêm vào danh sách chat!")
+                st.rerun()
 
 # --- KHU VỰC HIỂN THỊ NỘI DUNG CHAT ---
 if st.session_state.active_id:
@@ -108,7 +111,15 @@ if st.session_state.active_id:
             with st.spinner("AI đang tìm câu trả lời..."):
                 # Truy xuất từ vector store của phiên hiện tại
                 v_store = current_session["vector_store"]
-                docs = v_store.similarity_search(user_input, k=3)
+                retriever = v_store.as_retriever(
+                    search_type="mmr", # Sử dụng MMR để đa dạng hóa kết quả
+                    search_kwargs={
+                        "k": 5,        # Tăng số chunk lấy ra từ 3 lên 5 để vớt nhiều ý hơn
+                        "fetch_k": 30, # Lọc từ 30 kết quả đầu tiên
+                        "lambda_mult": 0.7
+                    }
+                )
+                docs = retriever.invoke(user_input)
                 context = "\n\n".join([d.page_content for d in docs])
 
                 # Nhận diện ngôn ngữ
@@ -125,9 +136,15 @@ if st.session_state.active_id:
                 st.markdown(response)
                 
                 # Hiển thị nguồn trích dẫn
-                with st.expander("🔍 Nguồn trích dẫn"):
-                    for d in docs:
-                        st.write(f"- {d.page_content[:200]}... (Trang: {d.metadata.get('page', 'N/A')})")
+               # Hiển thị nguồn trích dẫn
+                with st.expander("🔍 Nguồn trích dẫn chi tiết"):
+                    for i, d in enumerate(docs):
+                        page_num = d.metadata.get('page')
+                        # Xử lý: PDF đánh số từ 0 thì cộng 1, DOCX thì in N/A
+                        page_str = f"Trang {page_num + 1}" if isinstance(page_num, int) else "Toàn bộ tài liệu (DOCX)"
+                        
+                        st.markdown(f"**Nguồn {i + 1} | {page_str}**")
+                        st.info(f"_{d.page_content}_")
 
         # Lưu phản hồi vào lịch sử phiên
         current_session["messages"].append({"role": "assistant", "content": response})
