@@ -1,28 +1,28 @@
 import streamlit as st
 import gc
+import time
 import os
-from langchain_community.document_loaders import PDFPlumberLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_ollama import OllamaLLM
+from langchain_community.retrievers import BM25Retriever
+from langchain_classic.retrievers import EnsembleRetriever
 from modules.loader import load_and_clean_document
+from modules.corag_engine import run_corag
 
 # --- TẦNG HIỂN THỊ ---
 st.set_page_config(page_title="SmartDoc AI", layout="wide")
 st.title("🤖 SmartDoc AI - Intelligent Document Q&A")
 
-# --- GIẢI PHÓNG BỘ NHỚ ---
 def clear_memory():
     gc.collect()
 
-# --- KHỞI TẠO TRẠNG THÁI HỆ THỐNG ---
 if "sessions" not in st.session_state:
-    st.session_state.sessions = {}  # Lưu: {file_id: {"messages": [], "vector_store": object}}
+    st.session_state.sessions = {}
 if "active_id" not in st.session_state:
     st.session_state.active_id = None
 
-# --- TẦNG MÔ HÌNH ---
 @st.cache_resource
 def init_models():
     embedder = HuggingFaceEmbeddings(
@@ -33,123 +33,168 @@ def init_models():
 
 embedder, llm = init_models()
 
-# --- SIDEBAR: QUẢN LÝ PHIÊN CHAT ---
+# --- SIDEBAR: CẤU HÌNH ---
 with st.sidebar:
-    st.header("📜 Lịch sử phiên chat")
+    st.header("⚙️ Cấu hình hệ thống")
+    # Đưa slider lên đầu để các hàm bên dưới có thể dùng biến ngay
+    chunk_size = st.slider("Chunk Size", 500, 2000, 1000, step=100)
+    chunk_overlap = st.slider("Chunk Overlap", 50, 500, 100, step=50)
     
-    # Hiển thị danh sách các tài liệu đã từng tải lên
-    session_ids = list(st.session_state.sessions.keys())
-    for s_id in session_ids:
+    chat_mode = st.selectbox(
+        "Phương pháp tìm kiếm:",
+        ["RAG Truyền thống", "CoRAG (Đa bước)", "So sánh cả hai"],
+        index=0
+    )
+    
+    max_steps = st.slider("Số vòng suy luận CoRAG", 2, 5, 3) if "CoRAG" in chat_mode or "So sánh" in chat_mode else 3
+
+    st.divider()
+    st.header("📁 Tải tài liệu")
+    uploaded_files = st.file_uploader("Chọn PDF/DOCX", type=["pdf", "docx"], accept_multiple_files=True)
+
+    if uploaded_files:
+        if st.button("Xử lý tài liệu", use_container_width=True):
+            with st.spinner("Đang xử lý..."):
+                start_load = time.time()
+                all_chunks = []
+                for file in uploaded_files:
+                    data = load_and_clean_document(file)
+                    if data:
+                        splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+                        file_chunks = splitter.split_documents(data)
+                        for chunk in file_chunks:
+                            chunk.metadata["source_file"] = file.name
+                        all_chunks.extend(file_chunks)
+                
+                if all_chunks:
+                    start_embed = time.time()
+                    faiss_v = FAISS.from_documents(all_chunks, embedder)
+                    faiss_retriever = faiss_v.as_retriever(search_kwargs={"k": 3})
+                    bm25_retriever = BM25Retriever.from_documents(all_chunks)
+                    bm25_retriever.k = 3
+                    
+                    hybrid_r = EnsembleRetriever(
+                        retrievers=[bm25_retriever, faiss_retriever], weights=[0.4, 0.6]
+                    )
+                    
+                    session_id = ", ".join([f.name for f in uploaded_files])[:30]
+                    st.session_state.sessions[session_id] = {
+                        "messages": [],
+                        "retriever": hybrid_r, # Thống nhất tên gọi là retriever
+                        "metrics": {"load_time": time.time()-start_load, "embed_time": time.time()-start_embed}
+                    }
+                    st.session_state.active_id = session_id
+                    st.rerun()
+
+    st.divider()
+    st.header("📜 Lịch sử phiên")
+    for s_id in list(st.session_state.sessions.keys()):
         col1, col2 = st.columns([0.8, 0.2])
-        
-        # Nút chọn phiên chat
-        if col1.button(f"📄 {s_id[:15]}...", key=f"select_{s_id}"):
+        if col1.button(f"📄 {s_id[:15]}", key=f"sel_{s_id}", use_container_width=True):
             st.session_state.active_id = s_id
-            clear_memory()
             st.rerun()
-            
-        # Nút xóa phiên chat
         if col2.button("🗑️", key=f"del_{s_id}"):
             del st.session_state.sessions[s_id]
             if st.session_state.active_id == s_id:
                 st.session_state.active_id = None
-            clear_memory()
             st.rerun()
 
-    st.divider()
-    st.header("📁 Tải tài liệu mới")
-    uploaded_file = st.file_uploader("Chọn file PDF hoặc DOCX", type=["pdf", "docx"])
-
-    if uploaded_file:
-        file_id = uploaded_file.name
-        if file_id not in st.session_state.sessions:
-           with st.spinner("Đang phân tích tài liệu mới..."):
-                # Gọi hàm xử lý từ module bên ngoài
-                data = load_and_clean_document(uploaded_file)
-                
-                if not data:
-                    st.error("Hệ thống chỉ hỗ trợ định dạng PDF và DOCX!")
-                    st.stop()
-                
-                # Chia nhỏ văn bản (Phần code bên dưới giữ nguyên)
-                text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
-                
-                # Chia nhỏ văn bản
-                text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
-                chunks = text_splitter.split_documents(data)
-                
-                # Tạo kho vector và lưu vào session riêng
-                v_store = FAISS.from_documents(chunks, embedder)
-                
-                st.session_state.sessions[file_id] = {
-                    "messages": [],
-                    "vector_store": v_store
-                }
-                st.session_state.active_id = file_id
-                st.success("Đã thêm vào danh sách chat!")
-                st.rerun()
-
-# --- KHU VỰC HIỂN THỊ NỘI DUNG CHAT ---
+# --- KHU VỰC CHAT ---
 if st.session_state.active_id:
     current_session = st.session_state.sessions[st.session_state.active_id]
     st.info(f"Đang chat với: **{st.session_state.active_id}**")
 
-    # Hiển thị lịch sử tin nhắn của phiên hiện tại
     for message in current_session["messages"]:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
+            if "metrics_str" in message: st.caption(message["metrics_str"])
 
-    # Ô nhập câu hỏi
-    if user_input := st.chat_input("Hỏi gì đó về tài liệu này..."):
-        # 1. Hiển thị tin nhắn người dùng
+    if user_input := st.chat_input("Hỏi gì đó..."):
         with st.chat_message("user"):
             st.markdown(user_input)
         current_session["messages"].append({"role": "user", "content": user_input})
 
-        # 2. Xử lý câu trả lời từ AI
         with st.chat_message("assistant"):
-            with st.spinner("AI đang tìm câu trả lời..."):
-                # Truy xuất từ vector store của phiên hiện tại
-                v_store = current_session["vector_store"]
-                retriever = v_store.as_retriever(
-                    search_type="mmr", # Sử dụng MMR để đa dạng hóa kết quả
-                    search_kwargs={
-                        "k": 5,        # Tăng số chunk lấy ra từ 3 lên 5 để vớt nhiều ý hơn
-                        "fetch_k": 30, # Lọc từ 30 kết quả đầu tiên
-                        "lambda_mult": 0.7
-                    }
-                )
-                docs = retriever.invoke(user_input)
-                context = "\n\n".join([d.page_content for d in docs])
+            # Tạo chat history
+            chat_history = ""
+            for msg in current_session["messages"][-5:-1]:
+                prefix = "Human: " if msg["role"] == "user" else "AI: "
+                chat_history += f"{prefix}{msg['content']}\n"
 
-                # Nhận diện ngôn ngữ
-                vn_chars = 'áàảãạăắằẳẵặâấầẩẫậéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵđ'
-                is_vn = any(c in user_input.lower() for c in vn_chars)
+            # Kiểm tra xem có retriever không (fix lỗi file mới tải)
+            if "retriever" not in current_session and "vector_store" in current_session:
+                 current_session["retriever"] = current_session["vector_store"].as_retriever()
 
-                if is_vn:
-                    prompt = f"Ngữ cảnh: {context}\n\nCâu hỏi: {user_input}\nTrả lời bằng tiếng Việt:"
-                else:
-                    prompt = f"Context: {context}\n\nQuestion: {user_input}\nAnswer:"
+            retriever = current_session.get("retriever")
+            
+            if not retriever:
+                st.error("Không tìm thấy dữ liệu tìm kiếm cho phiên này!")
+                st.stop()
 
-                # Sinh phản hồi
-                response = llm.invoke(prompt)
-                st.markdown(response)
-                
-                # Hiển thị nguồn trích dẫn
-               # Hiển thị nguồn trích dẫn
-                with st.expander("🔍 Nguồn trích dẫn chi tiết"):
-                    for i, d in enumerate(docs):
-                        page_num = d.metadata.get('page')
-                        # Xử lý: PDF đánh số từ 0 thì cộng 1, DOCX thì in N/A
-                        page_str = f"Trang {page_num + 1}" if isinstance(page_num, int) else "Toàn bộ tài liệu (DOCX)"
-                        
-                        st.markdown(f"**Nguồn {i + 1} | {page_str}**")
-                        st.info(f"_{d.page_content}_")
+            # Chia cột hiển thị
+            if chat_mode == "So sánh cả hai":
+                col_rag, col_corag = st.columns(2)
+                rag_box, corag_box = col_rag.container(), col_corag.container()
+            elif chat_mode == "RAG Truyền thống":
+                rag_box, corag_box = st.container(), None
+            else:
+                rag_box, corag_box = None, st.container()
 
-        # Lưu phản hồi vào lịch sử phiên
-        current_session["messages"].append({"role": "assistant", "content": response})
+            rag_res, corag_res = "", ""
+            r_time, c_time = 0.0, 0.0
+
+            if rag_box:
+                with rag_box:
+                    if chat_mode == "So sánh cả hai": st.subheader("⚡ RAG")
+                    s = time.time()
+                    with st.spinner("RAG đang chạy..."):
+                        docs = retriever.invoke(user_input)
+                        ctx = "\n".join([d.page_content for d in docs])
+                        p = f"LỊCH SỬ:\n{chat_history}\nNGỮ CẢNH:\n{ctx}\nCÂU HỎI: {user_input}\nTRẢ LỜI:"
+                        rag_res = llm.invoke(p)
+                        r_time = time.time() - s
+                        st.markdown(rag_res)
+                        if docs:
+                            with st.expander("🔍 Nguồn trích dẫn chi tiết"):
+                                # Chúng ta chỉ lấy tối đa 2 nguồn để giao diện gọn gàng theo ý bạn
+                                for i, d in enumerate(docs[:2]):
+                                    file_name = d.metadata.get('source_file', 'N/A')
+                                    
+                                    # Lấy số trang từ metadata (Lưu ý: Metadata thường lưu trang bắt đầu từ 0 nên ta +1)
+                                    page_val = d.metadata.get('page', 'N/A')
+                                    page_display = f"Trang {page_val + 1}" if isinstance(page_val, int) else "N/A"
+                                    
+                                    # Hiển thị tiêu đề có kèm số trang
+                                    st.markdown(f"**[{i+1}] 📄 {file_name} | 📌 {page_display}**")
+                                    
+                                    # Làm sạch văn bản (bỏ dấu xuống dòng thừa) và hiển thị một đoạn ngắn
+                                    clean_text = d.page_content.replace('\n', ' ')
+                                    st.info(f"_{clean_text[:300]}..._")
+
+            if corag_box:
+                with corag_box:
+                    if chat_mode == "So sánh cả hai": st.subheader("🧠 CoRAG")
+                    s = time.time()
+                    st_p = st.empty()
+                    def cb(sd): 
+                        stage_info = sd.get('stage', 'đang xử lý')
+                        step_info = sd.get('step', '?')
+                        with st_p: 
+                            st.caption(f"🔍 Bước {step_info}: {stage_info}...")
+                    corag_data = run_corag(question=f"{chat_history}\n{user_input}", retriever=retriever, llm=llm, max_steps=max_steps, step_callback=cb)
+                    corag_res = corag_data.get("answer", "")
+                    c_time = time.time() - s
+                    st_p.empty()
+                    st.markdown(corag_res)
+
+            # Lưu vào lịch sử
+            m_str = f"RAG: {r_time:.2f}s | CoRAG: {c_time:.2f}s" if chat_mode == "So sánh cả hai" else f"Time: {max(r_time, c_time):.2f}s"
+            current_session["messages"].append({
+                "role": "assistant", 
+                "content": corag_res if chat_mode == "CoRAG (Đa bước)" else rag_res if chat_mode == "RAG Truyền thống" else f"**[RAG]**:\n{rag_res}\n\n---\n**[CoRAG]**:\n{corag_res}",
+                "metrics_str": m_str
+            })
 else:
-    st.warning("👈 Vui lòng tải tài liệu hoặc chọn một phiên chat cũ ở thanh bên trái.")
+    st.warning("👈 Hãy tải tài liệu hoặc chọn phiên chat!")
 
-# Giải phóng bộ nhớ sau mỗi lần chạy script
 clear_memory()
