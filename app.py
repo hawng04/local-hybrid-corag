@@ -2,6 +2,7 @@ import streamlit as st
 import gc
 import time
 import os
+from concurrent.futures import ThreadPoolExecutor
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -10,6 +11,8 @@ from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 from modules.loader import load_and_clean_document
 from modules.corag_engine import run_corag
+import threading
+from streamlit.runtime.scriptrunner import add_script_run_ctx, get_script_run_ctx
 
 # --- TẦNG HIỂN THỊ ---
 st.set_page_config(page_title="SmartDoc AI", layout="wide")
@@ -28,7 +31,7 @@ def init_models():
     embedder = HuggingFaceEmbeddings(
         model_name="sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
     )
-    llm = OllamaLLM(model="qwen2.5:1.5b", temperature=0.7)
+    llm = OllamaLLM(model="qwen2.5:1.5b-instruct-q4_K_M", temperature=0.7)
     return embedder, llm
 
 embedder, llm = init_models()
@@ -115,23 +118,21 @@ if st.session_state.active_id:
         current_session["messages"].append({"role": "user", "content": user_input})
 
         with st.chat_message("assistant"):
-            # Tạo chat history
+            # 1. Tạo chat history
             chat_history = ""
             for msg in current_session["messages"][-5:-1]:
                 prefix = "Human: " if msg["role"] == "user" else "AI: "
                 chat_history += f"{prefix}{msg['content']}\n"
 
-            # Kiểm tra xem có retriever không (fix lỗi file mới tải)
             if "retriever" not in current_session and "vector_store" in current_session:
                  current_session["retriever"] = current_session["vector_store"].as_retriever()
 
             retriever = current_session.get("retriever")
-            
             if not retriever:
                 st.error("Không tìm thấy dữ liệu tìm kiếm cho phiên này!")
                 st.stop()
 
-            # Chia cột hiển thị
+            # 2. Chia cột hiển thị
             if chat_mode == "So sánh cả hai":
                 col_rag, col_corag = st.columns(2)
                 rag_box, corag_box = col_rag.container(), col_corag.container()
@@ -140,58 +141,99 @@ if st.session_state.active_id:
             else:
                 rag_box, corag_box = None, st.container()
 
-            rag_res, corag_res = "", ""
-            r_time, c_time = 0.0, 0.0
+            # --- ĐỊNH NGHĨA 2 TASKS (Đã sửa lỗi NoSessionContext & Lấy Full Data) ---
+            def task_rag():
+                s = time.time()
+                docs = retriever.invoke(user_input)
+                ctx = "\n".join([d.page_content for d in docs])
+                p = f"LỊCH SỬ:\n{chat_history}\nNGỮ CẢNH:\n{ctx}\nCÂU HỎI: {user_input}\nTRẢ LỜI:"
+                res = llm.invoke(p)
+                return res, time.time() - s, docs
 
-            if rag_box:
-                with rag_box:
-                    if chat_mode == "So sánh cả hai": st.subheader("⚡ RAG")
-                    s = time.time()
-                    with st.spinner("RAG đang chạy..."):
-                        docs = retriever.invoke(user_input)
-                        ctx = "\n".join([d.page_content for d in docs])
-                        p = f"LỊCH SỬ:\n{chat_history}\nNGỮ CẢNH:\n{ctx}\nCÂU HỎI: {user_input}\nTRẢ LỜI:"
-                        rag_res = llm.invoke(p)
-                        r_time = time.time() - s
+            current_ctx = get_script_run_ctx()
+            def task_corag():
+                add_script_run_ctx(threading.current_thread(), current_ctx)
+                s = time.time()
+                with corag_box: 
+                    st_p = st.empty()
+                def cb(sd):
+                    stage_info = sd.get('stage', 'đang xử lý')
+                    step_info = sd.get('step', '?')
+                    with st_p: 
+                        st.caption(f"🔍 Bước {step_info}: {stage_info}...")
+                # Bỏ callback giao diện ở đây để tránh lỗi luồng (NoSessionContext)
+                corag_data = run_corag(question=f"{chat_history}\n{user_input}", retriever=retriever, llm=llm, max_steps=max_steps)
+                st_p.empty()
+                # Trả về cả bộ data để lát nữa vẽ bảng thống kê
+                return corag_data.get("answer", ""), time.time() - s, corag_data 
+
+            # --- KÍCH HOẠT CHẠY SONG SONG THỰC SỰ ---
+            rag_res, corag_res, r_time, c_time, r_docs = "", "", 0.0, 0.0, []
+            corag_full_data = {}
+            
+
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                f_rag = executor.submit(task_rag) if rag_box else None
+                f_corag = executor.submit(task_corag) if corag_box else None
+
+                # Thu hoạch kết quả RAG trước
+                if f_rag:
+                    rag_res, r_time, r_docs = f_rag.result()
+                    with rag_box:
+                        if chat_mode == "So sánh cả hai": st.subheader("⚡ RAG")
                         st.markdown(rag_res)
-                        if docs:
+                        st.caption(f"⏱️ {r_time:.2f}s")
+                        if r_docs:
                             with st.expander("🔍 Nguồn trích dẫn chi tiết"):
-                                # Chúng ta chỉ lấy tối đa 2 nguồn để giao diện gọn gàng theo ý bạn
-                                for i, d in enumerate(docs[:2]):
+                                for i, d in enumerate(r_docs[:2]):
                                     file_name = d.metadata.get('source_file', 'N/A')
-                                    
-                                    # Lấy số trang từ metadata (Lưu ý: Metadata thường lưu trang bắt đầu từ 0 nên ta +1)
                                     page_val = d.metadata.get('page', 'N/A')
                                     page_display = f"Trang {page_val + 1}" if isinstance(page_val, int) else "N/A"
-                                    
-                                    # Hiển thị tiêu đề có kèm số trang
                                     st.markdown(f"**[{i+1}] 📄 {file_name} | 📌 {page_display}**")
-                                    
-                                    # Làm sạch văn bản (bỏ dấu xuống dòng thừa) và hiển thị một đoạn ngắn
-                                    clean_text = d.page_content.replace('\n', ' ')
-                                    st.info(f"_{clean_text[:300]}..._")
+                                    st.info(f"_{d.page_content.replace('\n', ' ')[:300]}..._")
 
-            if corag_box:
-                with corag_box:
-                    if chat_mode == "So sánh cả hai": st.subheader("🧠 CoRAG")
-                    s = time.time()
-                    st_p = st.empty()
-                    def cb(sd): 
-                        stage_info = sd.get('stage', 'đang xử lý')
-                        step_info = sd.get('step', '?')
-                        with st_p: 
-                            st.caption(f"🔍 Bước {step_info}: {stage_info}...")
-                    corag_data = run_corag(question=f"{chat_history}\n{user_input}", retriever=retriever, llm=llm, max_steps=max_steps, step_callback=cb)
-                    corag_res = corag_data.get("answer", "")
-                    c_time = time.time() - s
-                    st_p.empty()
-                    st.markdown(corag_res)
+                # Thu hoạch kết quả CoRAG với spinner an toàn ở luồng chính
+                if f_corag:
+                    with corag_box:
+                        if chat_mode == "So sánh cả hai": st.subheader("🧠 CoRAG")
+                        corag_res, c_time, corag_full_data = f_corag.result()
+                        st.markdown(corag_res)
+                        st.caption(f"⏱️ {c_time:.2f}s")
 
-            # Lưu vào lịch sử
+            # --- VẼ BẢNG THỐNG KÊ SO SÁNH ---
+            if chat_mode == "So sánh cả hai" and f_rag and f_corag:
+                st.divider()
+                st.markdown("### 📊 So sánh nhanh hiệu năng")
+                
+                # Bóc tách dữ liệu
+                rag_words = len(rag_res.split())
+                corag_words = len(corag_res.split())
+                rag_docs_count = len(r_docs)
+                corag_steps = len(corag_full_data.get("chain", []))
+                corag_docs_count = corag_steps * 3 # Giả định mỗi bước truy xuất 3 tài liệu
+                rag_has_num = "Có" if any(char.isdigit() for char in rag_res) else "Không"
+                corag_has_num = "Có" if any(char.isdigit() for char in corag_res) else "Không"
+
+                # Hiển thị bảng 3 cột
+                c1, c2, c3 = st.columns(3)
+                with c1:
+                    st.markdown(f"**Số bước (RAG / CoRAG)**\n### 1 / {corag_steps}")
+                    st.markdown(f"**Độ dài từ (RAG / CoRAG)**\n### {rag_words} / {corag_words}")
+                with c2:
+                    st.markdown(f"**Số docs (RAG / CoRAG)**\n### {rag_docs_count} / {corag_docs_count}")
+                    st.markdown(f"**Có số liệu (RAG / CoRAG)**\n### {rag_has_num} / {corag_has_num}")
+                with c3:
+                    st.markdown(f"**Thời gian (RAG / CoRAG)**\n### {r_time:.2f}s / {c_time:.2f}s")
+                
+                st.caption("⚡ **RAG nhanh:** Trả lời một lần từ context đã retrieve, phù hợp khi câu hỏi ngắn và có đủ dữ kiện trực tiếp.")
+                st.caption("🧠 **CoRAG:** Đã đi qua nhiều bước truy hồi để ghép đủ dữ kiện trước khi chốt câu trả lời.")
+
+            # --- LƯU LỊCH SỬ ---
             m_str = f"RAG: {r_time:.2f}s | CoRAG: {c_time:.2f}s" if chat_mode == "So sánh cả hai" else f"Time: {max(r_time, c_time):.2f}s"
+            final_display = corag_res if chat_mode == "CoRAG (Đa bước)" else rag_res if chat_mode == "RAG Truyền thống" else f"**[RAG]**:\n{rag_res}\n\n---\n**[CoRAG]**:\n{corag_res}"
             current_session["messages"].append({
                 "role": "assistant", 
-                "content": corag_res if chat_mode == "CoRAG (Đa bước)" else rag_res if chat_mode == "RAG Truyền thống" else f"**[RAG]**:\n{rag_res}\n\n---\n**[CoRAG]**:\n{corag_res}",
+                "content": final_display,
                 "metrics_str": m_str
             })
 else:

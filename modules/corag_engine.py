@@ -410,7 +410,7 @@ def run_corag(
  question: str,
  retriever,
  llm,
- max_steps: int = 4,
+ max_steps: int = 2,
  first_step_k: Optional[int] = 1,
  step_k: Optional[int] = 2,
  use_llm_part_decomposition: bool = False,
