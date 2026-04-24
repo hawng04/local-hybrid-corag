@@ -143,28 +143,28 @@ if st.session_state.active_id:
 
             # --- ĐỊNH NGHĨA 2 TASKS (Đã sửa lỗi NoSessionContext & Lấy Full Data) ---
             def task_rag():
+                add_script_run_ctx(threading.current_thread(), current_ctx)
                 s = time.time()
-                docs = retriever.invoke(user_input)
-                ctx = "\n".join([d.page_content for d in docs])
-                p = f"LỊCH SỬ:\n{chat_history}\nNGỮ CẢNH:\n{ctx}\nCÂU HỎI: {user_input}\nTRẢ LỜI:"
-                res = llm.invoke(p)
+                with rag_box:
+                    with st.spinner("⚡ RAG đang tra cứu nhanh..."):
+                        docs = retriever.invoke(user_input)
+                        ctx = "\n".join([d.page_content for d in docs])
+                        p = f"LỊCH SỬ:\n{chat_history}\nNGỮ CẢNH:\n{ctx}\nCÂU HỎI: {user_input}\nTrình bày câu trả lời ngắn gọn, chính xác, có cấu trúc.\nTRẢ LỜI:"
+                        res = llm.invoke(p)
                 return res, time.time() - s, docs
 
             current_ctx = get_script_run_ctx()
             def task_corag():
                 add_script_run_ctx(threading.current_thread(), current_ctx)
                 s = time.time()
+                
+                # Sử dụng st.spinner để hiển thị trạng thái loading trực quan
                 with corag_box: 
-                    st_p = st.empty()
-                def cb(sd):
-                    stage_info = sd.get('stage', 'đang xử lý')
-                    step_info = sd.get('step', '?')
-                    with st_p: 
-                        st.caption(f"🔍 Bước {step_info}: {stage_info}...")
-                # Bỏ callback giao diện ở đây để tránh lỗi luồng (NoSessionContext)
-                corag_data = run_corag(question=f"{chat_history}\n{user_input}", retriever=retriever, llm=llm, max_steps=max_steps)
-                st_p.empty()
-                # Trả về cả bộ data để lát nữa vẽ bảng thống kê
+                    with st.spinner("🧠 CoRAG đang phân tích và truy xuất đa bước..."):
+                        # Chỉ gọi hàm run_corag MỘT LẦN duy nhất ở đây
+                        corag_data = run_corag(question=f"{chat_history}\n{user_input}", retriever=retriever, llm=llm, max_steps=max_steps)
+                
+                # Trả về kết quả luôn
                 return corag_data.get("answer", ""), time.time() - s, corag_data 
 
             # --- KÍCH HOẠT CHẠY SONG SONG THỰC SỰ ---
@@ -210,7 +210,7 @@ if st.session_state.active_id:
                 corag_words = len(corag_res.split())
                 rag_docs_count = len(r_docs)
                 corag_steps = len(corag_full_data.get("chain", []))
-                corag_docs_count = corag_steps * 3 # Giả định mỗi bước truy xuất 3 tài liệu
+                corag_docs_count = corag_full_data.get("total_docs", 0)
                 rag_has_num = "Có" if any(char.isdigit() for char in rag_res) else "Không"
                 corag_has_num = "Có" if any(char.isdigit() for char in corag_res) else "Không"
 
