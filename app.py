@@ -5,10 +5,12 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_community.embeddings import HuggingFaceEmbeddings
+# from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_ollama import OllamaLLM
 from langchain_community.retrievers import BM25Retriever
-from langchain_classic.retrievers import EnsembleRetriever
+# from langchain_classic.retrievers import EnsembleRetriever
+from langchain.retrievers import EnsembleRetriever
 from modules.loader import load_and_clean_document
 from modules.corag_engine import run_corag
 import threading
@@ -189,8 +191,12 @@ if st.session_state.active_id:
                                     file_name = d.metadata.get('source_file', 'N/A')
                                     page_val = d.metadata.get('page', 'N/A')
                                     page_display = f"Trang {page_val + 1}" if isinstance(page_val, int) else "N/A"
+                                    
                                     st.markdown(f"**[{i+1}] 📄 {file_name} | 📌 {page_display}**")
-                                    st.info(f"_{d.page_content.replace('\n', ' ')[:300]}..._")
+                                    
+                                    # Tách phần xử lý chuỗi ra khỏi f-string để tránh lỗi dấu gạch chéo ngược (\n)
+                                    clean_content = d.page_content.replace('\n', ' ')[:300]
+                                    st.info(f"_{clean_content}..._")
 
                 # Thu hoạch kết quả CoRAG với spinner an toàn ở luồng chính
                 if f_corag:

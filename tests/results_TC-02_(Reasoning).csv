@@ -1,0 +1,111 @@
+﻿Câu hỏi,Kết quả thực tế,Từ khóa mong đợi,Trạng thái,Thời gian xử lý (s)
+Kiến trúc Monolithic (nguyên khối) được định nghĩa như thế nào?,"Kiến trúc Nguyên Khối (monolithic architecture) sử dụng một kỹ thuật phát triển duy nhất, giới hạn khả năng của công cụ phù hợp cho từng nhiệm vụ mà hệ thống cần thực hiện.",một khối thống nhất,❌ FAIL,13.52
+"Trong kiến trúc Monolithic, các thành phần giao diện người dùng, xử lý nghiệp vụ và truy cập dữ liệu được quản lý ra sao?","Trong kiến trúc Monolithic, các thành phần giao diện người dùng, xử lý nghiệp vụ và truy cập dữ liệu đều được quản lý trong một ứng dụng duy nhất.",gộp chung trong một source code duy nhất,❌ FAIL,8.33
+Đặc điểm triển khai (deployment) nổi bật nhất của ứng dụng Monolithic là gì?,Việc triển khai (deployment) nổi bật nhất của Monolithic là việc yêu cầu cấu hình và vận hành tất cả hệ thống từ một thiết bị phần cứng duy nhất.,triển khai toàn bộ ứng dụng cùng một lúc,❌ FAIL,7.85
+Ưu điểm lớn nhất của kiến trúc Monolithic trong giai đoạn đầu phát triển dự án là gì?,"Trong giai đoạn đầu phát triển dự án, ưu điểm lớn nhất của kiến trúc monolithic là khả năng xây dựng và triển khai một phiên bản mới của toàn bộ hệ thống chỉ bằng một phần mềm.",đơn giản và dễ phát triển,❌ FAIL,8.59
+Việc kiểm thử (testing) từ đầu đến cuối (End-to-End) trên hệ thống Monolithic thường có đặc điểm gì?,"Việc kiểm thử End-to-End trên hệ thống Monolithic thường có các đặc điểm sau:
+
+- Thường mất nhiều thời gian hơn so với việc kiểm tra nhỏ (unit testing).
+- Phù hợp cho những ứng dụng phức tạp và yêu cầu tính bảo mật cao.
+- Cần một công nghệ kiểm thử phù hợp như Selenium, JMeter...
+- Có thể gặp khó khăn trong việc đảm bảo tính ổn định và hiệu quả của hệ thống sau khi cập nhật.
+
+Vì Monolithic architecture thường chứa tất cả logic trong một file duy nhất, nên việc kiểm tra toàn bộ quá trình chạy ứng dụng sẽ phức tạp hơn so với microservices.",dễ dàng thực hiện hơn,❌ FAIL,18.68
+Tại sao việc gỡ lỗi (debugging) trong ứng dụng nguyên khối thường đơn giản hơn so với hệ thống phân tán?,"The original text does not provide a direct explanation for why debugging microservices applications is simpler than debugging monolithic ones. Therefore, the answer would need to be inferred from the context or implied information in the text, but it's not explicitly stated there.
+
+Given this limitation of directly answering based on the provided text alone, I can suggest that while debugging may seem easier with microservices due to isolated services (option D), without more specific details about why this is true in practice, an exact reason cannot be derived from the given information.",dễ dàng theo dõi luồng thực thi trong cùng một bộ nhớ,❌ FAIL,17.0
+"Khi một ứng dụng Monolithic ngày càng lớn lên (scale up), nhược điểm lớn nhất mà đội ngũ phát triển gặp phải là gì?","Khi một ứng dụng Monolithic ngày càng lớn lên, nhược điểm lớn nhất mà đội ngũ phát triển gặp phải là việc tăng thời gian và tài nguyên xử lý.",khó khăn trong việc bảo trì và nâng cấp,❌ FAIL,13.5
+"Trong kiến trúc Monolithic, nếu một module nhỏ bị lỗi bộ nhớ (memory leak), điều gì có thể xảy ra với toàn bộ hệ thống?","Nếu một module nhỏ trong hệ thống Monolithic bị lỗi bộ nhớ (memory leak), toàn bộ hệ thống có thể gặp phải nhiều vấn đề như mất hiệu suất, giảm khả năng đáp ứng, và dễ dẫn đến sự cố nghiêm trọng.",làm sập toàn bộ ứng dụng,❌ FAIL,14.63
+Việc áp dụng một công nghệ mới hoặc ngôn ngữ lập trình mới vào hệ thống Monolithic hiện tại gặp phải rào cản gì?,"Việc áp dụng một công nghệ mới hoặc ngôn ngữ lập trình mới vào hệ thống Monolithic hiện tại gặp phải các vấn đề như:
+
+- Thời gian và tài nguyên sử dụng cao.
+- Khó khăn trong việc triển khai và quản lý theo quy mô lớn.
+- Các vấn đề về tổ chức phức tạp.",phải viết lại toàn bộ hệ thống,❌ FAIL,15.51
+Kiến trúc Microservices được thiết kế dựa trên nguyên lý cốt lõi nào?,Kiến trúc Microservices được thiết kế dựa trên các nguyên lý của Model-View-Controller (MVC).,chia nhỏ ứng dụng thành các dịch vụ độc lập,❌ FAIL,12.04
+"Trong Microservices, các dịch vụ riêng lẻ giao tiếp với nhau thông qua phương thức nào?","Trong Microservices, các dịch vụ riêng lẻ giao tiếp với nhau thông qua API (Application Programming Interfaces).","qua mạng, thường dùng api (như rest hoặc grpc)",❌ FAIL,11.6
+Ưu điểm nổi trội của Microservices so với Monolithic khi cần đáp ứng lượng truy cập tăng vọt ở một chức năng cụ thể là gì?,"Microservices có ưu điểm lớn hơn trong việc đáp ứng tải lượng truy cập cao, bởi họ cho phép các dịch vụ được tự quản lý và mở rộng riêng lẻ. Tốc độ truy cập tăng lên sẽ dễ dàng giải quyết thông qua việc phân tán load trên nhiều microservices thay vì tập trung vào một ứng dụng duy nhất.",khả năng mở rộng độc lập từng dịch vụ,❌ FAIL,9.39
+Sự tự chủ về mặt công nghệ (Technology Heterogeneity) trong Microservices mang lại lợi ích gì cho các nhóm phát triển?,"Sự tự chủ về mặt công nghệ trong Microservices giúp các nhóm phát triển giảm bối rối khi áp dụng mô hình. Cụ thể, nó:
+
+1. Giúp giải quyết sự khác biệt giữa các nền tảng kỹ thuật số (Technology Heterogeneity).
+2. Hoàn thiện việc thực hiện và tích hợp các quy trình tự động như DevOps, Docker, Chef, Puppet.
+3. Tránh việc xây dựng, di chuyển và kết hợp lại các công cụ tự động.
+
+Bằng cách giảm sự phức tạp do cấu trúc và kỹ năng tổ chức chưa tương thích với mô hình mới, điều này giúp các nhóm phát triển có thể tiếp cận mô hình Microservices một cách dễ dàng hơn.",tự do lựa chọn ngôn ngữ và cơ sở dữ liệu phù hợp nhất cho từng dịch vụ,❌ FAIL,18.31
+Tính chịu lỗi (Fault Isolation) của hệ thống Microservices hoạt động như thế nào khi một dịch vụ bị sập?,"Khi một dịch vụ microservice bị sập, các dịch vụ khác có thể tiếp tục hoạt động bình thường nhờ tính năng Fault Isolation. Đây là công nghệ đóng gói trong Kubernetes, đảm bảo rằng lỗi của một service không ảnh hưởng đến các service còn lại của hệ thống.
+
+Tính năng này cho phép việc quản lý và đồng bộ hóa trạng thái giữa các microservice mà không cần phải cập nhật hoặc thay thế chúng, ngăn chặn hiệu ứng phụ của sự cố trên các service khác.",các dịch vụ khác vẫn tiếp tục hoạt động bình thường,❌ FAIL,17.82
+Kiến trúc Microservices ảnh hưởng như thế nào đến việc tổ chức các nhóm phát triển (development teams)?,"Khi áp dụng kiến trúc Microservices, việc tổ chức các nhóm phát triển (đoạn 4-6 dòng trên) thường gặp phải một số vấn đề:
+
+1. Vấn đề về thời gian và ngân sách: Cần đầu tư thêm để triển khai các công cụ như DevOps, Docker, Chef, Puppet và tự động hóa scaling, tạo ra chi phí không nhỏ.
+
+2. Thiếu đồng nhất trong cấu trúc tổ chức: Để thích nghi với mô hình Microservices đòi hỏi các nhóm phát triển phải có sự hợp tác tốt hơn, cần điều chỉnh về mặt quản lý và văn hóa công việc.
+
+3. Tác động đến mối quan hệ giữa nhóm: Việc chuyển đổi từ một môi trường monolithic sang microservices có thể tạo ra những biến chứng cho mối quan hệ nhân viên.
+
+4. Các vấn đề liên quan đến kỹ năng và kiến thức của đội ngũ phát triển: Mô hình Microservices đòi hỏi kỹ năng và kiến thức mới, do đó các nhóm cần phải cải tiến và tăng cường các phương pháp đào tạo chuyên môn.
+
+Do đó, việc tổ chức phù hợp đối với Microservices là cần thiết để tránh những vấn đề này gây áp lực cho quy trình phát triển.","cho phép tổ chức thành các nhóm nhỏ, độc lập và đa chức năng",❌ FAIL,29.85
+Khó khăn lớn nhất khi quản lý dữ liệu trong hệ thống phân tán Microservices là gì?,"Khoảng 1/3 của câu trả lời có thể được chỉnh sửa để phù hợp với tiêu đề của câu hỏi:
+
+""Khoảng 1/3 của câu trả lời có thể được chỉnh sửa để phù hợp với tiêu đề của câu hỏi.""
+
+Cách này giữ nguyên ý nghĩa chính (khuôn viên khoảng 1/3 của câu) mà không phá vỡ cấu trúc câu hoặc ngữ điệu.",đảm bảo tính nhất quán của dữ liệu (data consistency),❌ FAIL,18.73
+Sự phức tạp trong việc triển khai Microservices đòi hỏi đội ngũ vận hành phải áp dụng quy trình gì?,Sự phức tạp trong việc triển khai Microservices đòi hỏi đội ngũ vận hành phải áp dụng quy trình orchestration của microservices trong sản xuất.,tự động hóa ci/cd mạnh mẽ,❌ FAIL,7.54
+Nhược điểm về hiệu suất giao tiếp (Network Latency) trong Microservices xảy ra do đâu?,"The microservices architecture utilizes CPU and packet transmission/reception resources more efficiently compared to monolithic architectures, which consume more memory resources and disk write speed. This would yield a decrease in system performance.",phải gọi qua mạng thay vì gọi hàm trực tiếp trong bộ nhớ,❌ FAIL,10.75
+"Để giải quyết vấn đề theo dõi luồng yêu cầu (request) đi qua nhiều dịch vụ trong Microservices, người ta thường dùng kỹ thuật nào?","Để giải quyết vấn đề theo dõi luồng yêu cầu (request) đi qua nhiều dịch vụ trong Microservices, người ta thường sử dụng kỹ thuật Orchestration của microservices.",distributed tracing,❌ FAIL,12.96
+"Dựa vào tài liệu, kiến trúc Monolithic thường được khuyến nghị sử dụng cho đối tượng nào?","Khi đọc tài liệu này, kiến trúc Monolithic thường được khuyến nghị sử dụng cho các hệ thống lớn và doanh nghiệp có quy mô rộng lớn. Điều này bao gồm doanh nghiệp như IBM, Sun Microsystems và BMC.",các dự án startup hoặc ứng dụng có quy mô nhỏ,❌ FAIL,13.3
+"Khi một công ty có nhiều nhóm phát triển và ứng dụng có độ phức tạp nghiệp vụ rất cao, họ nên ưu tiên kiến trúc nào?","Nếu một công ty có nhiều nhóm phát triển và các ứng dụng với độ phức tạp nghiệp vụ cực đại, họ nên ưu tiên việc chuyển đổi sang cấu trúc microservices. Khi so sánh giữa các cấu trúc (monolithic và microservices), microservices thường là lựa chọn tốt hơn bởi khả năng đáp ứng nhu cầu mở rộng và nhanh chóng phát triển.",microservices,✅ PASS,15.93
+Chiến lược phổ biến nhất để chuyển đổi từ hệ thống Monolithic cũ sang Microservices được gọi là gì?,"Chiến lược phổ biến nhất để chuyển đổi từ hệ thống Monolithic cũ sang Microservices được gọi là ""tương lai hóa"" hoặc ""thuần diệt monolith"".
+
+Câu hỏi và đáp án trong ngữ cảnh đã đề cập đến việc chuyển đổi từ hệ thống Monolithic sang Microservices, nhưng câu hỏi cụ thể liên quan đến chiến lược phổ biến nhất để thực hiện bước này.",strangler fig pattern,❌ FAIL,16.08
+Thành phần nào đóng vai trò là điểm vào (entry point) duy nhất cho các client khi giao tiếp với hệ thống Microservices?,The entry point for clients when interacting with a system based on microservices is the target service.,api gateway,❌ FAIL,11.26
+Cơ sở dữ liệu trong hệ thống Monolithic thường có thiết kế như thế nào?,Cơ sở dữ liệu trong hệ thống Monolithic thường được thiết kế theo một cách tổng thể (monolithic architecture).,một cơ sở dữ liệu quan hệ duy nhất và dùng chung,❌ FAIL,12.19
+Nguyên tắc thiết kế cơ sở dữ liệu được khuyến nghị nhất cho hệ thống Microservices là gì?,"Nguyên tắc thiết kế cơ sở dữ liệu được khuyến nghị nhất cho hệ thống Microservices là sử dụng một cơ sở dữ liệu liên kết nhiều (Multitenancy). Tuy nhiên, cần đảm bảo rằng cơ sở dữ liệu vẫn duy trì tính riêng biệt giữa các ứng dụng microservice để đáp ứng yêu cầu hiệu suất và bảo mật của từng microservice.",mỗi dịch vụ sở hữu một cơ sở dữ liệu riêng (database per service),❌ FAIL,15.11
+Sự phụ thuộc lẫn nhau (Coupling) giữa các module trong Monolithic thường ở mức độ nào?,Sự phụ thuộc lẫn nhau giữa các module trong Monolithic thường ở mức độ cao.,phụ thuộc chặt chẽ (tight coupling),❌ FAIL,11.16
+Sự phụ thuộc lẫn nhau giữa các dịch vụ trong Microservices nên được thiết kế ở mức độ nào?,Sự phụ thuộc lẫn nhau giữa các dịch vụ trong Microservices nên được thiết kế ở mức độ cao.,phụ thuộc lỏng lẻo (loose coupling),❌ FAIL,12.11
+"Nếu muốn thay đổi một dòng text trên giao diện của ứng dụng Monolithic, nhà phát triển phải thực hiện bước nào để đưa lên production?",Nhà phát triển không cần thực hiện bất kỳ bước nào cho đến khi chuyển sang môi trường production. Việc thay đổi nội dung trên giao diện hoặc file cấu hình của monolithic chỉ nên thực hiện trong môi trường dev/test.,phải build và triển khai lại toàn bộ ứng dụng,❌ FAIL,14.18
+Khả năng tái sử dụng mã (Code reusability) trong kiến trúc Microservices được thực hiện chủ yếu qua hình thức nào?,"Khi chuyển đổi từ model monolithique à microservice, khả năng tái sử dụng mã (Code reusability) trong kiến trúc Microservices thường được thực hiện chủ yếu thông qua việc giải mã các ứng dụng lớn và phức tạp thành các dịch vụ nhỏ và độc lập.",đóng gói thành các thư viện dùng chung hoặc gọi qua api,❌ FAIL,13.87
+"Rủi ro lớn nhất khi thiết kế Microservices sai cách, khiến chúng gọi nhau quá nhiều và tạo thành một mớ bòng bong được gọi là gì?","Rủi ro lớn nhất khi thiết kế Microservices sai cách là rủi ro về mặt tổ chức. Điều này dẫn đến việc gọi các microservice với nhau quá nhiều và tạo thành một mớ bòng bong, thường được gọi là ""không biết"".",distributed monolith (monolithic phân tán),❌ FAIL,14.46
+Mô hình giao tiếp bất đồng bộ (Asynchronous) trong Microservices thường dựa trên công nghệ nào?,Mô hình giao tiếp bất đồng bộ (Asynchronous) trong Microservices thường dựa trên công nghệ WebSocket.,"message broker (như rabbitmq, kafka)",❌ FAIL,11.89
+Việc kiểm thử tích hợp (Integration Testing) trong Microservices khó khăn hơn vì lý do gì?,"Trong Microservices, việc kiểm thử tích hợp (Integration Testing) có thể gặp nhiều khó khăn so với các ứng dụng có cấu trúc theo phân bố nhỏ gọn. Điều này xuất phát từ sự khác biệt lớn về cách quản lý và xác thực giữa các microservice - mỗi service chỉ tương tác với một số ít thuộc tính của cơ sở dữ liệu cụ thể, trong khi trong monolithic app thì tất cả thông tin đều được lưu trữ trong một database chung.",sự phụ thuộc vào nhiều dịch vụ chạy môi trường khác nhau,❌ FAIL,14.05
+Chi phí cơ sở hạ tầng (Infrastructure cost) ban đầu của Microservices so với Monolithic thường như thế nào?,"Chi phí cơ sở hạ tầng (tức là chi phí vận hành và quản lý hệ thống, hoặc còn gọi là Infrastructure Cost) ban đầu khi áp dụng cho mô hình Microservices thường cao hơn so với khi áp dụng cho mô hình Monolithic. Điều này do việc cần điều chỉnh, chuyển tiếp và kết hợp các công cụ triển khai như DevOps, Docker, Chef, Puppet và tự động hóa mở rộng.",cao hơn do yêu cầu nhiều máy chủ ảo hoặc container,❌ FAIL,16.19
+Đặc tính 'Continuous Deployment' phù hợp và dễ thực hiện nhất trên kiến trúc nào?,"Dựa trên thông tin cung cấp, đặc tính ""Continuous Deployment"" (tạm dịch: Phát triển liên tục) phù hợp và dễ thực hiện nhất trên kiến trúc monolithic.",microservices,❌ FAIL,12.65
+"Khi một ứng dụng Monolithic cần chịu tải cao hơn, phương pháp mở rộng phần cứng (Scale) phổ biến nhất là gì?","Mở rộng phần cứng, hoặc còn gọi là scale-out, là phương pháp phổ biến nhất khi một ứng dụng monolithic cần phải chịu tải cao hơn.",scale up (tăng cấu hình máy chủ),❌ FAIL,13.28
+Kiến trúc nào đòi hỏi đội ngũ lập trình viên (Developers) phải có kỹ năng cao về hệ thống phân tán và DevOps?,The monolithic architecture is the one that requires developers to have high skills in distributed systems and DevOps.,microservices,❌ FAIL,11.14
+"Nếu hệ thống bị quá tải ở module 'Thanh toán', trong kiến trúc Monolithic ta phải xử lý mở rộng như thế nào?","Ta không thể xác định cách xử lý mở rộng cho module 'Thanh toán' vì monolithic architecture sử dụng một kỹ thuật lập trình duy nhất, giới hạn khả năng của mỗi phần mềm cần thực hiện nhiệm vụ. Việc này làm chậm quá trình phát triển và cung cấp hệ thống mới.",nhân bản toàn bộ ứng dụng lên nhiều máy chủ,❌ FAIL,15.23
+Việc quản lý cấu hình (Configuration Management) trong hệ thống Microservices thường được giải quyết bằng cách nào?,"Bằng việc sử dụng các công cụ như DevOps, Docker và Puppet.",sử dụng máy chủ quản lý cấu hình tập trung (centralized configuration server),❌ FAIL,13.52
+Thách thức về mặt bảo mật (Security) trong Microservices tăng lên là do yếu tố nào?,Thách thức về mặt bảo mật trong Microservices tăng lên chủ yếu là do cấu trúc tổ chức (organizational structure and skills) không phù hợp với mô hình mới.,diện tích bề mặt tấn công rộng hơn do có nhiều điểm giao tiếp api,❌ FAIL,13.55
+Việc cấp quyền và xác thực (Authentication/Authorization) trong Microservices thường được xử lý thông qua đâu để tránh lặp lại code?,"Việc cấp quyền và xác thực (Authentication/Authorization) trong Microservices thường được xử lý thông qua việc sử dụng các cơ chế như OAuth 2.0, JWT (JSON Web Tokens), or Claims-Based Authentication/Authorization Frameworks.",api gateway hoặc một dịch vụ xác thực tập trung (identity provider),❌ FAIL,16.08
+Kiến trúc nào gặp rủi ro lớn hơn về tình trạng 'Shadow IT' (phát triển ngoài tầm kiểm soát của tổ chức)?,The monolithic architecture presents the organization with more challenges related to Shadow IT compared to microservices.,microservices,✅ PASS,11.17
+Quản lý Transaction đi qua nhiều dịch vụ trong Microservices thường áp dụng mẫu thiết kế (Pattern) nào thay cho 2PC?,Microservices architecture sử dụng mẫu thiết kế (Pattern) gọi là Partitioned Global State.,saga pattern,❌ FAIL,12.31
+Pattern nào được sử dụng để ngăn chặn hiệu ứng domino (lỗi dây chuyền) khi một service trong hệ thống bị quá tải?,Microservices.,circuit breaker,❌ FAIL,7.11
+Thời gian khởi động (Startup time) của một ứng dụng Monolithic lớn so với một Microservice thường như thế nào?,App của bạn có thể xử lý yêu cầu ở tốc độ cao hơn và thời gian khởi động ngắn hơn.,chậm hơn rất nhiều,❌ FAIL,11.15
+Công nghệ nào thường đóng vai trò xương sống (backbone) cho việc triển khai ứng dụng Microservices ngày nay?,DevOps,containerization (docker) và orchestration (kubernetes),❌ FAIL,10.08
+"Trong mô hình Monolithic, việc onboarding (đào tạo) cho một lập trình viên mới gặp khó khăn gì?","Vì chương trình này sử dụng ngôn ngữ tiếng Anh nên câu trả lời không thể được dịch sang tiếng Việt. Tuy nhiên, nếu bạn cần giúp đỡ để hiểu thông tin trong mô hình Monolithic Architecture của nó, tôi có thể cố gắng giải thích cho bạn bằng cách sử dụng ngôn ngữ tiếng Việt.",phải mất nhiều thời gian để hiểu toàn bộ khối code khổng lồ,❌ FAIL,15.39
+Việc onboarding cho lập trình viên mới trong dự án Microservices có ưu điểm gì?,"Việc onboarding cho lập trình viên mới trong dự án Microservices thường bao gồm các bước như:
+
+1. Giới thiệu về cơ sở hạ tầng và giải pháp Microservices.
+2. Hướng dẫn cách sử dụng công cụ, thư viện mở rộng và dịch vụ liên quan.
+3. Phân tích các ví dụ thực tế của việc áp dụng Microservices trong các dự án khác.
+4. Tạo điều kiện cho lập trình viên có thể làm quen với thiết kế microservices.
+5. Nâng cao kỹ năng phân loại, dữ liệu, và triển khai microservices.
+
+Giải thích:
+
+- **Một trong những ưu điểm của việc onboarding cho lập trình viên mới là nâng cao kiến thức về cơ sở hạ tầng và giải pháp Microservices**:
+  - Các lập trình viên mới thường gặp khó khăn khi bắt đầu với nền tảng Cloud, đặc biệt là Microservices. Việc họ được cung cấp thông tin chi tiết về hệ sinh thái của microservices giúp chúng ta dễ dàng nắm bắt và làm quen hơn.
+  
+- **Một số kỹ năng cần thiết để lập trình viên có thể thích nghi với microservices**:
+  - **Kỹ năng phân loại dữ liệu**: Microservices yêu cầu sự thao tác trên nhiều ứng dụng, nên việc hiểu cách phân loại dữ liệu của mỗi microservice là rất quan trọng.
+  - **Dữ liệu và triển khai microservices**: Việc sử dụng công cụ như Spring Boot và Eureka giúp chúng ta dễ dàng triển khai các microservices.
+
+- **Kỹ năng cần có trong môi trường microservices**:
+  - **Kỹ năng xử lý sự cố (Fault Tolerance)**: Microservices yêu cầu khả năng giải quyết sự cố một cách nhanh chóng và hiệu quả.
+  
+- **Một số kỹ thuật được sử dụng để tối ưu hóa performance của microservices**:
+  - Các lập trình viên mới có thể học được các công cụ như Apache JMeter cho việc đo lường và phân tích hiệu suất microservices, giúp họ hiểu rõ hơn về cách tạo ra và kiểm soát kết nối giữa các microservices.
+
+Vì vậy, việc onboarding cho lập trình viên mới trong dự án Microservices thường tập trung vào việc cung cấp thông tin hữu ích và kỹ năng cần thiết để lập trình viên có thể bắt đầu làm việc một cách hiệu quả.",nhanh chóng vì họ chỉ cần tập trung vào nghiệp vụ của dịch vụ được giao,❌ FAIL,45.05
+Hạn chế lớn nhất khi thực hiện các phép join dữ liệu phức tạp (Complex queries) trong kiến trúc Microservices là gì?,"Hạn chế lớn nhất khi thực hiện các phép join dữ liệu phức tạp (Complex queries) trong kiến trúc Microservices là sự mất thời gian và khó khăn trong việc triển khai, chuyển đổi và kết nối.",dữ liệu nằm rải rác ở nhiều cơ sở dữ liệu khác nhau,❌ FAIL,14.0
+Giải pháp CQRS (Command Query Responsibility Segregation) trong Microservices giải quyết vấn đề gì?,"Giải pháp Command Query Responsibility Segregation (CQRS) trong Microservices giải quyết vấn đề về việc phân loại trách nhiệm giữa các hành vi thay thế và yêu cầu, giúp giảm sự xung đột và làm nhầm lẫn thông tin.",tách biệt quá trình đọc và ghi dữ liệu để tối ưu hiệu suất truy vấn,❌ FAIL,15.94
+Kết luận cốt lõi khi lựa chọn giữa hai kiến trúc là gì?,Kết luận cốt lõi khi lựa chọn giữa hai kiến trúc là hiệu suất và quản lý tài nguyên hiệu quả của các ứng dụng microservices so với monolithic.,"không có kiến trúc nào là 'viên đạn bạc', phải phụ thuộc vào bài toán cụ thể của doanh nghiệp",❌ FAIL,12.45

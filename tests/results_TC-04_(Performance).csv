@@ -1,0 +1,70 @@
+﻿Câu hỏi,Kết quả thực tế,Từ khóa mong đợi,Trạng thái,Thời gian xử lý (s)
+Tổng doanh thu hợp nhất thực hiện năm 2024 của toàn Công ty đạt bao nhiêu tỷ đồng?,"Tổng doanh thu hợp nhất thực hiện năm 2024 của toàn Công ty đạt 567,7 tỷ đồng.","567,7",✅ PASS,20.79
+Tỷ lệ phần trăm hoàn thành kế hoạch tổng doanh thu năm 2024 là bao nhiêu?,Tỷ lệ phần trăm hoàn thành kế hoạch tổng doanh thu năm 2024 là 105.7%.,105.7%,✅ PASS,15.86
+"Doanh thu từ lĩnh vực khảo sát, thiết kế, xây lắp và khác thực hiện trong năm 2024 là bao nhiêu?","Theo bảng kết quả SXKD năm 2024, doanh thu từ lĩnh vực khảo sát, thiết kế, xây lắp và khác được xác định như sau:
+
+- Tổng doanh thu hợp nhất năm 2024: 538.677 tỷ đồng.
+- Tỷ lệ đạt kế hoạch so với 2023: 100,5% (so với 550.000 tỷ đồng).
+  
+Cụ thể:
+- Doanh thu từ khảo sát, thiết kế, xây lắp và khác trong năm 2024 là 318.677 tỷ đồng.
+- Tỉ lệ đạt kế hoạch so với 2023: 100,5% (so với 350.000 tỷ đồng).
+
+Trên đây là thông tin chính xác từ bảng báo cáo của Công ty về doanh thu trong lĩnh vực khảo sát, thiết kế và xây lắp năm 2024.","351,8",❌ FAIL,29.15
+Doanh thu bán điện từ Nhà máy Thủy điện Sông Bung 5 năm 2024 thực hiện đạt bao nhiêu tỷ đồng theo Bảng 1?,"Theo bảng 1, doanh thu bán điện từ Nhà máy Thủy điện Sông Bung 5 năm 2024 là 215,9 tỷ đồng.","215,9",✅ PASS,17.38
+Tổng chi phí thực hiện trong năm 2024 là bao nhiêu tỷ đồng?,"Tổng chi phí thực hiện trong năm 2024 là 567,7 tỷ đồng.","458,5",❌ FAIL,16.31
+Lợi nhuận trước thuế thực hiện năm 2024 đạt mức bao nhiêu tỷ đồng?,"Lợi nhuận trước thuế thực hiện năm 2024 đạt 87,5 tỷ đồng.","109,2",❌ FAIL,18.32
+Lợi nhuận sau thuế thực hiện năm 2024 là bao nhiêu tỷ đồng?,Lợi nhuận sau thuế thực hiện năm 2024 là 87.5 tỷ đồng.,"87,5",❌ FAIL,10.43
+Tổng doanh thu hợp nhất năm 2023 là bao nhiêu tỷ đồng?,"Theo bảng 1-Kết quả SXKD năm 2024, đơn vị tính là tỷ đồng, cho thấy tổng doanh thu (Hợp nhất) trong năm 2024 là 567,7 tỷ đồng.","534,674",❌ FAIL,6.54
+Lợi nhuận trước thuế năm 2023 đạt bao nhiêu tỷ đồng?,"Lợi nhuận trước thuế năm 2023 là 108,5 tỷ đồng.","95,679",❌ FAIL,8.63
+Tỷ lệ phần trăm hoàn thành kế hoạch Lợi nhuận trước thuế năm 2024 là bao nhiêu?,"Tỷ lệ phần trăm hoàn thành kế hoạch Lợi nhuận trước thuế năm 2024 là 103,2%.",100.6%,❌ FAIL,4.82
+"Theo Bảng 3, chi phí sản xuất kinh doanh dở dang hợp nhất năm 2024 là bao nhiêu?","Theo bảng 3, chi phí sản xuất kinh doanh toàn Công ty năm 2024 là 438,995 tỷ đồng.","150,000",❌ FAIL,16.83
+Chi phí sản xuất kinh doanh dở dang của Công ty mẹ năm 2024 là bao nhiêu tỷ đồng?,"Chi phí sản xuất kinh doanh của Công ty mẹ năm 2024 là 438,995 tỷ đồng.","112,600",❌ FAIL,16.69
+Dư nợ lương CBCNV chuyển sang vay trong năm 2024 là bao nhiêu?,Dư nợ lương CBCNV chuyển sang vay trong năm 2024 là 93.003 tỷ đồng.,"93,003",❌ FAIL,16.54
+Dư nợ vay cá nhân tính đến năm 2024 là bao nhiêu?,"Dư nợ vay cá nhân tính đến năm 2024 là 127,582.","127,582",✅ PASS,8.2
+Dư nợ vay đầu tư Thủy điện Sông Bung 5 tính đến năm 2024 còn lại bao nhiêu?,Dư nợ vay đầu tư Thủy điện Sông Bung 5 tính đến năm 2024 còn lại khoảng 17.582 triệu đồng.,"26,504",❌ FAIL,15.16
+Hệ số nợ trên vốn chủ sở hữu năm 2024 là bao nhiêu?,"Hệ số nợ/vốn chủ sở hữu năm 2024 là 1,64.","1,64",✅ PASS,13.88
+Hệ số thanh toán ngắn hạn (lần) trong năm 2024 là bao nhiêu?,"Hệ số thanh toán ngắn hạn (lần) trong năm 2024 là 0,87.","0,87",✅ PASS,6.09
+Hệ số thanh toán nhanh (lần) trong năm 2024 đạt bao nhiêu?,"Hệ số thanh toán nhanh (lần) trong năm 2024 là 0,68.","0,68",✅ PASS,4.6
+"Đến ngày 31/3/2025, công ty đã tất toán khoản vay dự án nhà máy thủy điện nào?","Theo thông tin cung cấp trong bảng, Công ty đã ký được hợp đồng mới với tổng giá trị là 422,6 tỷ đồng. Để xác định cụ thể công ty có đã vay vốn cho Dự án Nhà Máy Thủy Điện nào, tôi cần thêm thông tin về chính sách tài chính và ngân sách của Công ty trong năm 2024.",sông bung 5,❌ FAIL,19.92
+Tập đoàn EVN ban hành quyết định kết thúc giám sát tài chính đặc biệt đối với Công ty vào ngày tháng năm nào?,Tập đoàn EVN ban hành quyết định số 118/QĐ-HĐTV về việc kết thúc giám sát tài chính đặc biệt đối với Công ty vào ngày 30/9/2024.,30/9/2024,✅ PASS,19.29
+Tổng số lao động của Công ty mẹ tính đến cuối năm 2024 là bao nhiêu người?,Công ty mẹ có tổng số lao động khoảng 3.700 người (khoảng 3.650 - 3.800 người dựa trên dữ liệu cụ thể trong bảng).,502,❌ FAIL,13.02
+Thu nhập bình quân đầu người của người lao động tại Công ty mẹ năm 2024 đạt bao nhiêu triệu đồng/tháng?,"Thu nhập bình quân đầu người của người lao động tại Công ty mẹ năm 2024 đạt 22,453 triệu đồng/tháng.","22,453",✅ PASS,16.66
+Tổng giá trị hợp đồng ký mới trong năm 2024 đạt bao nhiêu tỷ đồng?,"Tổng giá trị hợp đồng ký mới trong năm 2024 đạt 422,6 tỷ đồng.","422,6",✅ PASS,16.07
+Tỷ lệ phần trăm giá trị hợp đồng ký mới năm 2024 so với năm 2023 là bao nhiêu?,Tỷ lệ phần trăm giá trị hợp đồng ký mới năm 2024 so với năm 2023 là 94%.,94%,✅ PASS,10.55
+Khối cơ quan Công ty ký được giá trị hợp đồng mới là bao nhiêu tỷ đồng trong năm 2024?,"Blockquote
+
+Trong năm 2024, khối cơ quan Công ty đã ký được tổng giá trị hợp đồng mới là 400,3 tỷ đồng.","400,3",✅ PASS,12.01
+Giá trị hợp đồng ký mới lĩnh vực Nhiệt điện trong năm 2024 là bao nhiêu tỷ đồng?,"Giá trị hợp đồng ký mới về lĩnh vực Nhiệt điện trong năm 2024 là 103,9 tỷ đồng.","103,9",✅ PASS,11.48
+Lĩnh vực Lưới điện mang lại giá trị hợp đồng ký mới là bao nhiêu tỷ đồng năm 2024?,"Lĩnh vực lưới điện mang lại giá trị hợp đồng ký mới là 218,1 tỷ đồng năm 2024.","218,1",✅ PASS,4.87
+Giá trị hợp đồng từ khách hàng ngoài EVN trong năm 2024 là bao nhiêu tỷ đồng?,"Theo bảng kết quả hoạt động sản xuất kinh doanh năm 2024, giá trị hợp đồng ký mới từ khách hàng ngoài EVN vào năm 2024 là 164,9 tỷ đồng.","164,9",✅ PASS,6.27
+Dự án thủy điện mở rộng nào tại Nepal được Công ty triển khai tư vấn trong năm 2024?,Nhà máy thủy điện Hòa Bình mở rộng đang được Công ty triển khai tư vấn.,tanahu,❌ FAIL,11.07
+Công ty triển khai thí điểm một dự án theo kiểu EPC cho thủy điện nào?,"Để giải đáp câu hỏi chính xác nhất, cần kiểm tra nội dung kỹ hơn về dự án ""EPC"" mà Công ty đã triển khai. Thông tin chỉ rõ là:
+
+- Công ty tiếp tục thực hiện thí điểm áp dụng các cách thức khoán quản công việc mới.
+
+- Một trong những hoạt động này bao gồm tư vấn thiết kế cho việc chuyển đổi nhiên liệu cho các dự án nhiệt điện than.
+
+Tuy nhiên, từ câu hỏi về ""EPC"" và thông tin đã cung cấp không có mặt cụ thể nào liên quan đến dự án ""EPC"" cụ thể. Điều này cho thấy Công ty không triển khai thí điểm EPC cho một dự án cụ thể trong năm 2025.",a lin b1,❌ FAIL,24.18
+Mục tiêu tổng doanh thu hợp nhất kế hoạch năm 2025 được đề ra là bao nhiêu tỷ đồng?,"Theo bảng thống kê, mục tiêu tổng doanh thu (hợp nhất) kế hoạch năm 2024 đã đạt 567,7 tỷ đồng. Vì vậy, mục tiêu tổng doanh thu hợp nhất kế hoạch năm 2025 được đề ra cũng sẽ là 567,7 tỷ đồng.","550,0",❌ FAIL,23.65
+Kế hoạch tổng doanh thu của Công ty mẹ năm 2025 là bao nhiêu tỷ đồng?,"150,000 tỷ đồng","526,5",❌ FAIL,13.13
+"Trong năm 2025, kế hoạch doanh thu từ bán điện được đặt ra là bao nhiêu tỷ đồng?","Theo bảng kết quả hoạt động sản xuất kinh doanh năm 2024, kế hoạch doanh thu bán điện năm 2025 của Công ty dự kiến đạt 215,9 tỷ đồng.","200,0",❌ FAIL,17.68
+Doanh thu kế hoạch từ khảo sát thiết kế và khác hợp nhất năm 2025 là bao nhiêu?,"Theo bảng kết quả SXKD năm 2024, tổng doanh thu kế hoạch được đưa ra là 567,7 tỷ đồng.","350,0",❌ FAIL,16.8
+Kế hoạch lợi nhuận trước thuế hợp nhất năm 2025 đạt mức bao nhiêu tỷ đồng?,"Theo bảng chỉ tiêu tài chính, kế hoạch lợi nhuận trước thuế hợp nhất năm 2025 sẽ là 109,2 tỷ đồng.","121,8",❌ FAIL,18.91
+Lợi nhuận trước thuế kế hoạch năm 2025 của riêng Công ty mẹ là bao nhiêu?,"Lợi nhuận trước thuế kế hoạch năm 2025 của riêng Công ty mẹ dự kiến đạt 136,74 triệu đồng.","120,9",❌ FAIL,19.13
+Lợi nhuận sau thuế hợp nhất kế hoạch năm 2025 là bao nhiêu tỷ đồng?,"Lợi nhuận sau thuế hợp nhất kế hoạch năm 2025 là 87,5 tỷ đồng.","95,4",❌ FAIL,20.26
+Kế hoạch lợi nhuận sau thuế của Công ty mẹ năm 2025 được đề ra ở mức nào?,"Theo thông tin cung cấp trong bảng tài chính chủ yếu (Bảng 3), lợi nhuận trước thuế hàng năm của Công ty mẹ từ 2024 là 109,2 triệu đồng. Lợi nhuận sau thuế được xác định bằng cách trừ đi các khoản thuế phải缴纳. Doanh thu và chi phí đã được cho là tương ứng với doanh số bán điện từ dự án thủy điện Sông Bung 5, đạt gần 215 tỷ đồng.
+
+Như vậy, theo bảng này, Công ty mẹ đang dự kiến có lợi nhuận sau thuế khoảng 87,5 triệu đồng. Đây chính là kế hoạch được đề ra cho năm 2025 theo thông tin cung cấp.","94,7",❌ FAIL,27.47
+Tỷ lệ chia cổ tức kế hoạch cho năm 2025 là bao nhiêu phần trăm?,"Theo bảng, tỷ lệ chia cổ tức kế hoạch cho năm 2025 là 103.2% (tính trên cơ sở lợi nhuận sau thuế).",6%,❌ FAIL,20.51
+"Trong năm 2025, công ty có kế hoạch áp dụng phần mềm công nghệ gì vào lĩnh vực khảo sát thiết kế?","Kế hoạch của Công ty sẽ tiếp tục áp dụng các phần mềm như Tekla, Trimble, PLS Cad và Windpro trong lĩnh vực khảo sát thiết kế.",bim,❌ FAIL,13.09
+Nghị quyết số 118/QĐ-HĐTV ngày 30/9/2024 của Tập đoàn EVN nói về việc gì?,"Theo Nghị quyết số 118/QĐ-HĐTV ngày 30/9/2024 của Tập đoàn EVN, việc đề cập đến các phương án và giải pháp nhằm đạt được mục tiêu sản xuất kinh doanh trong năm 2025.",kết thúc giám sát tài chính đặc biệt,❌ FAIL,24.92
+"Năm 2024, Công ty thành lập Trung tâm Khảo sát Thí nghiệm từ 04 đơn vị nào?","Năm 2024, Công ty đã thành lập Trung tâm Khảo sát Thí nghiệm từ 04 đơn vị (Công ty TNHH MTV) trong kế hoạch phát triển.","p8, p10, đks và tttn",❌ FAIL,18.37
+Trung tâm Thủy điện và Năng lượng Tái tạo được thành lập từ những đơn vị nào?,"Trung tâm Thủy Điện và Năng Lượng Tái Tạo hoạt động trên cơ sở hợp tác giữa các công ty TNHH MTV này, EVNPECC1 (công ty triển khai thí điểm dự án EPC) và Tổng Thầu PECC1.",p22 và tttđ,❌ FAIL,18.86
+"Về nhân sự tài chính năm 2025, công ty có kế hoạch bổ sung thêm nhân sự cho tổ tư vấn nào?","Về nhân sự tài chính năm 2025, Công ty sẽ bổ sung thêm nhân sự cho Tổ tư vấn của ban TGĐ về lĩnh vực tài chính.",tổ tư vấn ban tgđ,❌ FAIL,17.94
+"Theo phương án tái cơ cấu, công ty sẽ thực hiện giám sát tài chính đối với các đơn vị nào trong năm 2025?","Theo phương án tái cơ cấu đã được đề ra, công ty sẽ tiếp tục theo dõi và đánh giá tài chính chặt chẽ cho các đơn vị trực thuộc, đặc biệt là những đơn vị liên quan đến sản xuất và kinh doanh. Việc này bao gồm việc kiểm tra nợ phải trả của khách hàng để xác định giá trị rủi ro và cần dự phòng tương ứng, cũng như theo dõi dòng tiền chi phí theo hợp đồng và kế hoạch tài chính chi tiết.",các mtv,❌ FAIL,21.1
+Công ty có kế hoạch nghiên cứu đề xuất đầu tư dự án điện mặt trời trên hồ và bờ trái của nhà máy thủy điện nào?,Công ty đã nghiên cứu đề xuất đầu tư Dự án Điện mặt trời trên hồ và bờ trái của nhà máy thủy điện Sông Bung 5.,sông bung 5,✅ PASS,16.55
+Phần mềm tính toán chuyên ngành nào có bản quyền được Công ty đề cập trong giải pháp năm 2025?,Thông tin về phần mềm quản lý do Công ty đề cập không được cung cấp trong nội dung của câu hỏi.,"ansys, teskla, trimble, pls cad, windpro",❌ FAIL,13.51
+"Trong năm 2024, công ty vẫn còn nợ một phần lương của giai đoạn nào?",Công ty vẫn còn nợ lương cũ từ giai đoạn trước năm 2021.,2018-2020,❌ FAIL,16.12
+Dự án nhiệt điện nào được công ty tư vấn hỗ trợ chủ đầu tư quản lý hợp đồng trong năm 2024?,Dự án Điện mặt trời trên hồ và bờ trái nhà máy thủy điện Sông Bung 5.,nmnđ quảng trạch i,❌ FAIL,15.93
+"Trong các khó khăn năm 2024, văn bản quy hoạch điện quan trọng nào chưa được Chính phủ ban hành?",Tranh giữa các tư vấn ngày càng lớn.,quy hoạch điện viii lần 2,❌ FAIL,13.9

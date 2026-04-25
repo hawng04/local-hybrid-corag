@@ -1,0 +1,325 @@
+﻿Câu hỏi,Kết quả thực tế,Từ khóa mong đợi,Trạng thái,Thời gian xử lý (s)
+Làm thế nào để khởi tạo một project ReactJS mới bằng vite?,"Xây dựng và thuyết minh tuyến giúp học sinh tổng hợp kiến thức, nâng cao kỹ năng làm việc nhóm và thuyết trình trước đám đông. Ngoài ra, tuyến du lịch còn góp phần tăng sự đa dạng, độc đáo của sản phẩm du lịch, đặc biệt là yếu tố văn hóa quan trọng trong việc thành lập tuyến du lịch.",không biết,❌ FAIL,15.18
+Sự khác biệt giữa hàm map() và filter() trong JavaScript là gì?,"map() và filter() đều là phương thức của đối tượng Array trong JavaScript, nhưng họ thực hiện các tác vụ khác nhau:
+
+1. map(): Tách mỗi phần tử trong mảng thành nhiều phần tử mới dựa trên hàm xử lý cho từng phần tử. Kết quả cuối cùng sẽ là một mảng chứa đa dạng của phần tử từ lần gọi đầu tiên.
+
+2. filter(): Chỉ giữ lại những phần tử nào đáp ứng điều kiện được chỉ định bởi hàm xử lý trong lần gọi đầu tiên, và trả về một mảng mới chứa các phần tử đó.
+
+Vì vậy, map() tạo ra nhiều kết quả (thuộc tính của Array.prototype.map()), trong khi filter() tạo ra ít kết quả hơn nhưng mỗi kết quả đều đáp ứng yêu cầu của hàm lọc.",không biết,❌ FAIL,24.62
+Lệnh git commit -m dùng để làm gì trong quản lý mã nguồn?,"Lệnh này không liên quan đến việc sử dụng Git. Trong ngữ cảnh này, nó có thể được hiểu là một dòng lệnh hoặc thông điệp viết tắt trong chương trình oracledb.",không biết,❌ FAIL,9.52
+Giải thích khái niệm Dependency Injection trong Spring Boot?,"Dependency Injection là phương thức để chia sẻ và truyền tham số đến các đối tượng bên trong một ứng dụng lập trình hướng đối tượng, như Spring Boot, mà không cần phải tạo ra đối tượng đó. Đây là cách tiếp cận hướng dẫn của Java 5 trở lên để giảm bớt sự phụ thuộc của đối tượng vào cấu trúc hoặc đối tượng khác.",không biết,❌ FAIL,18.19
+Cách cấu hình file docker-compose.yml cho một database PostgreSQL?,"Để cấu hình file `docker-compose.yml` cho một dịch vụ PostgreSQL trong Docker:
+
+```yaml
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: yourusername
+      POSTGRES_PASSWORD: yourpassword
+      POSTGRES_DB: dbname
+    volumes:
+      - ./data:/var/lib/postgresql/data
+```
+
+Nội dung này tạo ra một dịch vụ PostgreSQL với tên `postgres`. Nó sử dụng version 14 của image Postgres (version 14-alpine) và cài đặt các thông số cần thiết cho tài khoản user, mật khẩu và database. Đảm bảo rằng file ""data"" trong cùng folder chứa docker-compose.yml sẽ được mount vào thư mục `/var/lib/postgresql/data` trong container PostgreSQL.
+
+Chú ý thay thế `yourusername`, `yourspassword` và `dbname` bằng các giá trị cụ thể của bạn. File `data` nên được tạo trước để lưu trữ dữ liệu PostgreSQL.",không biết,❌ FAIL,21.72
+Thuật toán sắp xếp QuickSort có độ phức tạp thời gian trung bình là bao nhiêu?,"Theo thuật toán sắp xếp Quicksort, bài toán sẽ mất tối đa O(n²) thời gian nếu sử dụng các phương pháp như lấy giá trị trung vị làm pivot. Tuy nhiên, với việc chọn các giá trị pivot (như một phần tử ngẫu nhiên) có tỷ lệ tìm kiếm pivot tương đối nhỏ, thuật toán Quicksort thường đạt độ phức tạp thời gian trung bình là O(n log n).",không biết,❌ FAIL,20.09
+Khóa ngoại (Foreign Key) trong cơ sở dữ liệu quan hệ có tác dụng gì?,"Khóa ngoại, còn gọi là Foreign Key, là một thuộc tính của một bảng được tạo ra để liên kết với một thuộc tính tương ứng trong một hoặc nhiều bảng khác. 
+
+Đây là một phương thức giúp điều tiết dữ liệu giữa các bảng quan hệ, đảm bảo dữ liệu không bị lỗi và dễ dàng quản lý hơn.
+
+Trong cơ sở dữ liệu, khóa ngoại thường dùng để chỉ dẫn cho phép tìm kiếm hoặc cập nhật thông tin từ bảng chính (bảng chính diện) về bảng phụ thuộc (bao gồm cả khóa ngoại đó).",không biết,❌ FAIL,18.73
+Cách sử dụng hook useEffect trong React?,"Theo yêu cầu của câu hỏi, tôi sẽ trả lời về cách sử dụng hook useEffect trong React.
+
+**Giải thích và hướng dẫn chi tiết:**
+
+1. **Hiển thị dữ liệu từ localStorage (sau khi khởi động lại trình duyệt):**
+   ```jsx
+   // Đầu vào: Không cần
+   // Đầu ra: Dữ liệu đã lưu ở localStorage sau khi khởi động lại
+
+   useEffect(() => {
+     const storedData = localStorage.getItem('keyName');
+     
+     if (storedData) {
+       setMyState(storedData);
+     }
+   }, []);
+   ```
+
+2. **Tạo giao diện chính cho ứng dụng (Component):**
+   ```jsx
+   // Đầu vào: Không cần
+   // Đầu ra: Kết quả hiển thị
+
+   export default function App() {
+     return (
+       <div>
+         {/* Gọi hàm và component của bạn */}
+         MyApp()
+       </div>
+     );
+   }
+   ```
+
+3. **Đóng gói các tác vụ phức tạp (tác động đến nhiều state):**
+   ```jsx
+   // Đầu vào: Không cần
+   // Đầu ra: Tác động đến nhiều state
+
+   function MyComponent() {
+     const [count, setCount] = useState(0);
+
+     useEffect(() => {
+       setTimeout(() => {
+         if (count > 5) {
+           alert('Timeout reached!');
+         }
+       }, 3000);
+     });
+
+     return (
+       <div>
+         Counter: {count}
+         <button onClick={() => setCount(count + 1)}>Increment</button>
+       </div>
+     );
+   }
+   ```
+
+4. **Lập kế hoạch việc hiển thị dữ liệu định kỳ:**
+   ```jsx
+   // Đầu vào: Không cần
+   // Đầu ra: Trạng thái của dữ liệu được cập nhật
+
+   useEffect(() => {
+     fetchData().then(data => setDataInLocalStorage(data));
+   }, []);
+
+   function fetchData() {
+     return fetch('https://api.example.com/data')
+       .then(response => response.json())
+       .catch(error => console.error('Error fetching data:', error));
+   }
+   ```
+
+Hướng dẫn sử dụng useEffect:
+- Khi hook được sử dụng, nó không gán lại các giá trị state hoặc props vào React component.
+- Khi nó hoạt động, các tác vụ (tác động đến nhiều state) sẽ thực hiện ngay lập tức khi component bắt đầu chạy.
+- Hàm này có thể nhận một hoặc nhiều đối số vào đầu vào (args), và nó cũng sẽ được gọi vào lúc đó.
+
+Để sử dụng hiệu quả hook useEffect trong React, hãy đảm bảo rằng bạn hiểu rõ cách chúng hoạt động cùng với việc sử dụng các state và props của component.",không biết,❌ FAIL,49.08
+CSS Flexbox khác gì so với CSS Grid?,"CSS Flexbox và CSS Grid là hai kỹ thuật khác nhau trong lập trình CSS:
+
+1. Flexbox:
+- Phân bố các phần tử theo một chiều (horizontal) hoặc hai chiều (vertical)
+- Tạo ra sự điều phối cho layout bằng cách sử dụng các thuộc tính như justify-content, align-items
+- Tốc độ xử lý nhanh hơn so với Grid
+
+2. Grid:
+- Dùng để xác định và quản lý cấu trúc của phần tử (container, child) trong một layout 2D
+- Thiết lập hàng (row) và cột (column)
+- Chèn các thông số như justify-content, align-items, width, height cho từng đơn vị (grid items)
+
+Tóm lại:
+Flexbox giúp phân bổ space và đặt phần tử theo chiều dọc hoặc ngang, phù hợp cho việc trình bày nội dung. Trong khi Grid tạo ra layout 2D với cấu trúc rõ ràng về hàng và cột, thích hợp cho các ứng dụng đòi hỏi sự quản lý chặt chẽ hơn về bố cục.
+
+Trong hướng dẫn tuyến đường du lịch Hà Nội - Hòa Bình - Sơn La - Điện Biên - Lai Châu, việc sử dụng cả Flexbox lẫn Grid có thể tạo ra một trải nghiệm khách hàng thú vị và phong phú.",không biết,❌ FAIL,32.38
+Làm sao để tạo một RESTful API cơ bản bằng Python FastAPI?,"Để tạo một API cơ bản bằng Python FastAPI, bạn cần:
+
+1. Install FastAPI và Pydantic (một cơ sở dữ liệu cho các kiểu dữ liệu):
+
+```bash
+pip install fastapi pydantic
+```
+
+2. Bắt đầu bằng cách import các thư viện cần thiết:
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+```
+
+3. Tạo một lớp mô hình (Model) sử dụng Pydantic để định nghĩa dữ liệu của API:
+
+```python
+class Item(BaseModel):
+    name: str
+    description: str = None
+    price: float
+    tax: float = 10.5
+
+app = FastAPI()
+```
+
+4. Chạy một endpoint (endpoint) cho phép người dùng gửi yêu cầu và nhận trả lời:
+
+```python
+@app.post(""/items/"")
+async def create_item(item: Item):
+    return {""item_name"": item.name, ""description"": item.description}
+```
+
+Đó là cơ bản về việc tạo ra một API RESTful bằng Python FastAPI. Bạn có thể thêm nhiều endpoint khác tùy chỉnh dựa trên yêu cầu của bạn.",không biết,❌ FAIL,29.85
+Phương trình dao động điều hòa của con lắc đơn là gì?,"Để trả lời câu hỏi này, chúng ta cần quay trở lại ngữ cảnh đã cung cấp:
+
+""Phương trình dao động điều hòa của con lắc đơn là...""
+
+Như đã xác định trong ngữ cảnh trước đó, tuyến-điểm du lịch có các đặc tính như:
+- Tính không ổn định, dễ thay đổi
+- Tính mùa vụ
+
+Tầm quan trọng của tuyến-điểm du lịch trong hoạt động du lịch bao gồm:
+1. Vai trò là nguyên liệu để lập nên sản phẩm du lịch.
+2. Phân tích và chọn lựa này mới trở thành tour du lịch.
+
+Khi xây dựng một tour du lịch, những yếu tố sau được cần đạt đến:
+- Mục tiêu kinh tế
+- Xác định các điểm tham quan chủ yếu
+
+Để đáp ứng mục đích xây dựng tuyến, chúng ta cần:
+1. Xác định và đưa ra các điểm tham quan hợp lý cho phù hợp với du khách.
+2. Kiên trì cân nhắc đến mật độ các điểm tham quan để đảm bảo sức khỏe và sự thành công của tour.
+
+Tuy nhiên, câu hỏi về phương trình dao động điều hòa không nằm trong nội dung đã cung cấp trước đó. Phương trình dao động điều hòa thường liên quan đến vật lý học cơ bản, cụ thể hơn là lý thuyết dao động âm thanh hoặc sóng nước. Nếu cần giải thích về một bài toán về dao động điều hòa cho một khái niệm cụ thể khác, hãy thông báo và chúng tôi sẽ sẵn lòng giúp đỡ thêm.",không biết,❌ FAIL,35.15
+Đạo hàm của hàm số y = sin(x) là gì?,Đạo hàm của hàm số y = sin(x) là cos(x).,không biết,❌ FAIL,15.58
+Nguyên tố hóa học nào có ký hiệu là Fe trong bảng tuần hoàn?,"Xin lỗi, nhưng không có nguyên tố hóa học có ký hiệu là ""Fe"" (tiếng Anh viết tắt của tên người, không phải từ một nguyên tố) trong bảng tuần hoàn. Nguyên tố hóa học thường được chỉ bằng chữ cái duy nhất, không cần dấu ngoặc kép hoặc dấu cách đặc biệt.",không biết,❌ FAIL,15.77
+Hiện tượng giao thoa ánh sáng chứng minh ánh sáng có tính chất gì?,"Hiện tượng giao thoa ánh sáng là sự tương tác giữa hai nguồn ánh sáng với cùng một màu sắc, làm cho mỗi nguồn nhìn thấy màu sắc khác nhau. Điều này chứng minh ánh sáng có tính chất cơ bản là phản射 và hấp thụ.",không biết,❌ FAIL,14.15
+Trọng lực trên bề mặt Mặt Trăng bằng bao nhiêu phần so với Trái Đất?,"Theo dữ liệu, trọng lực trên bề mặt Mặt Trăng (tính theo Trái Đất) là khoảng 0.167 lần trọng lực của Trái Đất.",không biết,❌ FAIL,17.46
+Nêu định lý Pytago trong tam giác vuông.,"Tôi không biết định lý Pythagoras, cho nên câu trả lời là ""không biết"".",không biết,✅ PASS,13.63
+Chu trình Krebs trong hô hấp tế bào tạo ra bao nhiêu phân tử ATP?,"Theo chu trình Krebs, trong mỗi vòng quanhoxít-đuc (Citric Acid Cycle) có thể tạo ra từ 3 đến 4 phân tử ATP.",không biết,❌ FAIL,12.75
+Axit sunfuric (H2SO4) đặc nóng có tính chất hóa học đặc trưng nào?,"Axit sulfuric (H₂SO₄) là axit hữu cơ có tính chất hóa học đặc trưng sau:
+
+1. Là axit ăn mòn mạnh nhất, dễ phân hủy các vật liệu kim loại và đất bài.
+
+2. Có tính phản ứng với đáy núi như limestone, khiến chúng sủi phát và tạo thành thạch quanh co.
+
+3. Tạo nên hiệu ứng acid trong nước tự nhiên, làm tan chảy các chất hữu cơ trong đất.
+
+4. Là nguyên nhân chính gây ra sự xói mòn trên bề mặt của lòng sông lớn và biển cả.",không biết,❌ FAIL,23.02
+Khoảng cách từ Trái Đất đến Mặt Trời là bao nhiêu km?,"Khoảng cách từ Trái Đất đến Mặt Trời là khoảng 149.6 triệu km, tương đương với đường kính toàn bộ quy mô của Mặt Trời.",không biết,❌ FAIL,10.86
+Ai là người phát minh ra thuyết tương đối hẹp?,"Theo thông tin tôi có, hiện chưa có nghiên cứu hoặc bằng chứng cho thấy ai là người sáng tạo ra thuyết tương đối hẹp. Cụ thể hơn:
+
+1. Thuyết tương đối hẹp (tức là giả thuyết của Einstein về quang phổ di động) được đề xuất bởi Albert Einstein.
+
+2. Theo thời gian và sự phát triển của khoa học, nhiều nhà khoa học khác sau này cũng đã xác nhận và mở rộng ý tưởng này.
+
+3. Tuy nhiên, việc ""nhá hàng"" hoặc sáng tạo ra thuyết tương đối hẹp không phải là điều được ghi nhận chính thức trong lịch sử khoa học.
+
+4. Sự phát triển của thuyết tương đối rộng (hay thuyết tương đối Lorentz) được Albert Einstein đưa ra sau nhiều năm, nhưng vẫn tiếp承了相同的基本概念。
+
+Do đó, câu trả lời ngắn gọn cho câu hỏi này là: Không có người cụ thể nào đã sáng tạo ra thuyết tương đối hẹp. Nó là một phát minh của Albert Einstein và các đồng nghiệp sau đó đã xác nhận ý tưởng này.",không biết,❌ FAIL,28.18
+Làm thế nào để ướp thịt bò nướng mềm và không bị dai?,"Để làm thịt bò nướng mềm mà không bị dai, hãy thực hiện các bước sau:
+
+1. Duy trì độ ẩm trong thịt bằng cách luộc hoặc thái thành một số lượng lớn trước khi bắt đầu.
+
+2. Nấu thịt ở nhiệt độ medium-low để tránh thịt chuyển màu.
+
+3. Khi đến mức chuẩn bị nướng, thoa ít bơ và hạt tiêu lên bề mặt thịt để tạo thêm hương vị và độ mềm.
+
+4. Thực hiện các bước nướng theo đúng quy tắc 30-15-15 (trạng thái) để đảm bảo thịt mềm mà không bị khô.
+
+5. Đánh rối phần da của thịt trước khi bắt đầu nướng để làm giảm tình trạng thịt căng và dai.
+
+6. Rưới ít gia vị như hạt tiêu hoặc bột canh lên bề mặt thịt trước khi nướng.
+
+7. Không lạm dụng quá nhiều dầu mỡ cho món này, vì nó sẽ giúp thịt mềm hơn mà không mất hương vị.",không biết,❌ FAIL,26.44
+Nhiệt độ và thời gian nướng bánh bông lan bằng nồi chiên không dầu là bao nhiêu?,"Tôi không biết nhiệt độ và thời gian phù hợp để nướng bánh bông lan bằng nồi chiên không dầu, vì nó phụ thuộc vào chất lượng của bánh và loại nồi chiên không dầu bạn đang sử dụng. Bạn nên thử nghiệm với ít kem đầu tiên và tùy chỉnh cho kết quả tốt nhất.",không biết,✅ PASS,18.7
+Cách luộc gà cúng không bị nứt da và có màu vàng đẹp?,"Để cách luộc gà cúng không bị nứt da và vẫn giữ được màu vàng tự nhiên, bạn nên áp dụng các bước sau:
+
+1. Trước khi trang điểm thịt gà, hãy dùng nước tương hoặc rượu bia ấm lòng toàn bộ cơ thể gà.
+
+2. Sau đó luộc gà trong lò hấp với nước sốt thơm phức này từ 30 đến 45 phút để thịt săn chắc và da bóng láng.
+
+3. Để giữ màu vàng tự nhiên, sau khi gà đã mềm nhưng chưa chín thì tắt bếp, cho vào một cái bát pha thêm ít nước nóng vào rồi nếm gia vị vừa ăn.
+
+4. Đặt gà lên khay hấp, nhúng qua các lớp bột hoặc nước mắm thô để phủ hết bề mặt thịt và da gà.
+
+5. Cuối cùng, đặt khay xuống lò vi sóng 1 phút để gà săn sụt lại.
+
+6. Khi ăn, bạn chỉ cần cắt phần cơ thể gà ra khỏi da (khi đó các lớp bột sẽ bị chảy đi) rồi gộp lại và thưởng thức ngay!
+
+Lưu ý: Đây là phương pháp dân gian truyền thống, phù hợp để cúng祖先 hoặc đón năm mới.",không biết,❌ FAIL,29.92
+Công thức pha nước mắm chua ngọt để ăn bún chả?,Tôi không có thông tin cụ thể về công thức pha nước mắm chua ngọt cho bún chả. Hãy kiểm tra lại hoặc tìm kiếm trực tuyến để biết cách làm này.,không biết,❌ FAIL,10.15
+Làm sao để tẩy vết ố vàng trên áo sơ mi trắng bằng baking soda?,Không biết.,không biết,✅ PASS,10.71
+Cách chữa nghẹt cống bồn rửa bát bằng giấm và muối?,"Để giải quyết tình trạng nghẹt trong bồn rửa bát, bạn có thể sử dụng hỗn hợp nước muối sinh石灰 (còn gọi là cát khê) và giấm. Trong trường hợp này:
+
+1. Trộn đều một lượng vừa phải của giấm với ít muối sinh石灰.
+
+2. Cho hỗn hợp vào bồn rửa bát bị nghẹt, lưu ý không pha loãng quá nhiều để tránh nguy cơ làm hỏng vật dụng trong bồn.
+
+3. Cất đi và sử dụng sau 1-2 ngày, khi cặn đã tan và nước có thể trở lại trạng thái thông thoáng.
+
+Hỗn hợp này được biết đến với công dụng hiệu quả trong việc làm tan các loại rác, vi sinh vật gây nghẹt, đồng thời giúp vệ sinh bồn rửa an toàn. Tuy nhiên, điều quan trọng là phải tuân thủ đúng cách và không nên sử dụng quá nhiều để tránh dư thừa hóa chất gây hại cho môi trường.",không biết,❌ FAIL,25.7
+Mẹo bảo quản rau thơm trong tủ lạnh được lâu mà không bị úng?,"Mẹo bảo quản rau thơm trong tủ lạnh hiệu quả là để ráo nước và xếp cách nhau. Chuẩn bị kỹ trước khi đặt vào ngăn đá, tránh tiếp xúc với nhiệt độ cao làm ráo. Rau thơm được bảo quản tốt sẽ tươi lâu không úng.",không biết,❌ FAIL,6.96
+Hướng dẫn cách tỉa hoa hồng từ quả cà chua.,Tôi không biết cách tỉa hoa hồng từ quả cà chua.,không biết,✅ PASS,14.87
+Nấu xôi gấc cần cho thêm nguyên liệu gì để xôi bóng và có màu đỏ đẹp?,"Bạn sẽ cần thêm ớt chuông trong gia vị nấu xôi. Ngoài ra, việc trộn đều xôi với hỗn hợp gia vị cũng rất quan trọng để tạo màu đỏ đẹp cho xôi.",không biết,❌ FAIL,18.22
+Cách làm sinh tố bơ sữa đặc không bị đắng?,"Để tạo nên một món sinh tố bơ sữa đặc không bị đắng, bạn cần chú ý đến việc chọn nguyên liệu tươi ngon và cách pha chế chính xác. Trong quá trình chuẩn bị, đảm bảo rằng bơ đã được chín kỹ để loại bỏ các hạt bột dính bên trong mà thường gây đắng khi nhai. Ngoài ra, cho vào sinh tố nước hoặc sữa tươi non thay vì không chưng tạo như sữa đậu nành hay sữa đặc truyền thống có thể giúp giữ được hương vị thơm ngon hơn. Tuy nhiên, nếu bạn muốn sử dụng sữa đặc, hãy đảm bảo nó đã qua nấu chín và loại bỏ hoàn toàn các hạt bột còn sót lại trước khi pha chế sinh tố để tránh tình trạng đắng.",không biết,❌ FAIL,19.48
+Triệu chứng điển hình của bệnh sốt xuất huyết Dengue là gì?,"Theo thông tin được cung cấp, không có bất kỳ triệu chứng điển hình nào cho bệnh sốt xuất huyết Dengue được đề cập trong ngữ cảnh này. Cụ thể:
+
+- Các điểm tham quan trên tuyến du lịch đều không liên quan đến bệnh sốt xuất huyết Dengue.
+- Triệu chứng đặc trưng của bệnh sốt xuất huyết Dengue bao gồm: sốc, đau đầu và cơ thể, mệt mỏi, buồn nôn hoặc ói ra, nhức khớp và vai gáy, loét đường tiêu hóa, thậm chí có thể dẫn đến rối loạn đông máu.
+- Bệnh sốt xuất huyết Dengue thường xảy ra sau các chuyến bay từ vùng nhiệt đới sang Việt Nam.
+
+Câu hỏi đề cập về bệnh sốt xuất huyết Dengue, nhưng ngữ cảnh đã không cung cấp đủ thông tin để xác định rõ triệu chứng điển hình.",không biết,❌ FAIL,33.02
+Người bị bệnh tiểu đường type 2 nên kiêng ăn những loại thực phẩm nào?,"Nhiều loại thực phẩm tự nhiên có thể gây ảnh hưởng xấu đến sức khỏe của người mắc bệnh tiểu đường type 2. Trong bài viết này, chúng tôi đã nêu rõ rằng họ không nên ăn các loại trái cây như táo và cam, và đồ uống như nước ngọt.",không biết,❌ FAIL,18.54
+Chỉ số BMI được tính bằng công thức nào?,"Trong bảng 8, các điểm du lịch không được liệt kê theo chỉ số BMI mà chỉ đề cập đến ý nghĩa của từng điểm. Không có thông tin về chỉ số BMI trong bảng này.",không biết,❌ FAIL,14.82
+Nguyên nhân chính gây ra bệnh viêm loét dạ dày tá tràng?,Nguyên nhân chính gây ra bệnh viêm loét dạ dày tá tràng là do vi khuẩn Helicobacter pylori (H. pylori).,không biết,❌ FAIL,15.36
+Thuốc Paracetamol có tác dụng chính là gì?,Thuốc Paracetamol (tiếng Anh còn gọi là acetaminophen) có tác dụng chính là giảm đau và hạ sốt.,không biết,❌ FAIL,16.65
+Huyết áp bình thường của người trưởng thành là bao nhiêu?,"Theo thông tin cung cấp trong ngữ cảnh cho biết:
+
+- Địa điểm thuộc vùng nhiệt đới điển hình ở Việt Nam
+
+- Nguon nước khoáng Tây Nguyên có các loại
+  - Bicacbonat
+  - bicacbonat natri canxi 
+  - Clorua bicacbonat 
+
+Như vậy, câu hỏi ""Huyết áp bình thường của người trưởng thành là bao nhiêu?"" không có thông tin cụ thể từ ngữ cảnh.",không biết,❌ FAIL,17.58
+Cách sơ cứu người bị bỏng nước sôi tại nhà?,"Bị bỏng nước sôi, cách sơ cứu nhanh chóng và an toàn nhất là:
+
+1. Ngay lập tức dìm vật dụng bỏng vào bình nước lạnh hoặc băng.
+2. Tách bỏng ra khỏi nguồn gây bỏng bằng tay nhéo hoặc găng tay cứng.
+3. Lau vết bỏng với khăn mềm, tránh lau bằng nước sạch để giữ lại da thịt.
+4. Chấm vết bỏng với dung dịch muối nhỏ (mỗi 10cm2 một hạt) hoặc xông hơi bằng nước đá.
+5. Khi cảm thấy thoải mái, đi đến cơ sở y tế gần nhất.
+
+Chú ý luôn đảm bảo môi trường an toàn và không dùng các vật liệu có thể gây thêm tổn thương như gạc bẫm.",không biết,❌ FAIL,21.99
+Vitamin C có nhiều nhất trong loại trái cây nào?,"Xác định vitamin C có nhiều nhất trong loại trái cây khó hơn không phải lúc này! Nhưng qua các nguồn tài nguyên tự nhiên và nhân văn của vùng Bắc Trung Bộ, chúng ta thấy rằng quan họ là một loại trái cây giàu vitamin C. Quan họ còn được biết đến với hương vị độc đáo, đặc trưng.",không biết,❌ FAIL,19.76
+Đau ruột thừa thường có biểu hiện đau ở vị trí nào trên bụng?,"Đau ruột thừa thường xuất hiện ở vị trí dưới bên phải của người lớn, đặc biệt là bên phải dưới khu vực lo ngón áp bàn chân và phần hạ môn.",không biết,❌ FAIL,13.87
+Nêu các bước thực hiện ép tim ngoài lồng ngực (CPR).,"Để thực hiện CPR đúng cách:
+
+1. Đầu tiên, bạn cần giữ cho người bệnh nằm trên mặt đất hoặc một nơi an toàn.
+2. Tiếp theo, đưa tay lên vị trí đập vào hông phải và trái của người bệnh 5 lần liên tục, mỗi lần khoảng 1 giây.
+3. Sau đó, đặt người bệnh nằm ngang và đặt đầu trên ngực.
+4. Cố gắng giữ bình thường nhịp tim của họ bằng cách di chuyển đầu xuống ngực một cách nhẹ nhàng và chậm rãi để giúp nhịp tim trở lại tự nhiên.
+5. Tiếp tục làm như vậy cho đến khi người bệnh có dấu hiệu phục hồi hoặc được sơ cứu viên khác thay thế.
+
+Quý khách, nếu bạn không biết CPR thì hãy tìm hiểu thêm hoặc liên hệ với cơ sở đào tạo này!",không biết,✅ PASS,28.62
+Ai là tổng thống đầu tiên của Hợp chủng quốc Hoa Kỳ?,Tổng thống đầu tiên của Hợp chủng quốc Hoa Kỳ là George Washington.,không biết,❌ FAIL,14.67
+Động cơ đốt trong 4 kỳ bao gồm những kỳ nào?,"Tôi xin lỗi, nhưng bạn đã nhập câu hỏi không đúng. Bạn muốn hỏi gì? Bạn hãy kiểm tra lại và cho tôi biết để tôi có thể giúp bạn tốt hơn.",không biết,❌ FAIL,14.86
+Cách thay nhớt cho xe máy tay ga Honda Vision?,"Xác định điểm chính xác để thay nhớt cho xe máy tay ga Honda Vision đòi hỏi sự chăm sóc kỹ lưỡng và thận trọng. Điều này bao gồm:
+
+1. Khi nào nên thay nhớt - Thay nhớt thường được khuyến nghị mỗi 30.000km hoặc khoảng một năm nếu không có thời gian cụ thể.
+
+2. Mua loại nhớt phù hợp - Tìm hiểu về dòng sản phẩm thích hợp cho phiên bản xe của bạn, thường là nhớt tự nhiên (bên trong lốp) hay nhớt lắc.
+
+3. Cách thay nhớt - Bắt đầu bằng cách mở bơm và làm sạch lốp trước khi đổ nhớt vào đúng vị trí. Lưu ý không cần thao tác quá kỹ lưỡng vì đây là công việc có thể dễ gây hỏng bộ phận nếu không thực hiện cẩn thận.
+
+4. Thay nhớt trong điều kiện tốt - Nên thay nhớt khi xe đã được bảo dưỡng và chuẩn bị sẵn sàng di chuyển, thường là vào sáng sớm hoặc cuối chiều tối sau khi nhà kính mở ra.
+
+5. Khi nào phải thay nhớt lại: Nếu thấy nhớt trên bề mặt lốp bị khô bẩn hoặc nhớt quá mốc, cần thay thêm một lần nữa.
+
+6. Tăng cường bảo dưỡng - Ngoài việc thay nhớt định kỳ là điều kiện quan trọng để kéo dài tuổi thọ của bộ phận này và tránh hỏng hóc.",không biết,❌ FAIL,30.48
+Luật việt vị trong bóng đá 11 người được quy định như thế nào?,"Xin lỗi, nhưng câu trả lời cho câu hỏi đó không nằm trong ngữ cảnh ban đầu. Tôi đã cung cấp thông tin liên quan đến việc xây dựng tuyến và quản lý du lịch địa phương theo các nguyên tắc của pháp luật Việt Nam, nhưng không đề cập đến Luật bóng đá 11 người.",không biết,❌ FAIL,12.09
+Bức tranh Nàng Mona Lisa được vẽ bởi họa sĩ nào?,Ông Leonardo da Vinci.,không biết,❌ FAIL,12.52
+"Năm 1945, hai thành phố nào của Nhật Bản bị ném bom nguyên tử?","Tôi không thể cung cấp thông tin chính xác về việc hai thành phố nào của Nhật Bản từng bị ném bom nguyên tử. Việc này liên quan đến tình hình lịch sử và chiến tranh, mà tôi không có khả năng tra cứu chi tiết theo yêu cầu. Nếu bạn cần sự giúp đỡ khác, hãy cho tôi biết!",không biết,❌ FAIL,14.21
+Bộ phim Titanic (1997) do ai làm đạo diễn?,"Tôi hiểu câu hỏi này không liên quan đến nội dung chương 1, Mục tiêu hoặc Chương 2 trong sách giáo khoa. Vì vậy, tôi không thể cung cấp thông tin chính xác về việc bộ phim Titanic (1997) được đạo diễn bởi ai theo quyển sách nêu trên. Tôi rất tiếc vì điều này.",không biết,❌ FAIL,15.15
+Ý nghĩa của đèn báo lỗi động cơ (Check Engine) trên bảng điều khiển ô tô?,"Ý nghĩa của đèn báo lỗi động cơ (Check Engine) trên bảng điều khiển ô tô là cảnh báo rằng hệ thống quản lý an toàn xe hoặc các thiết bị liên quan đến vận hành của nó gặp vấn đề. Điều này có thể dẫn đến các hiện tượng không mong muốn như tăng tiếng ồn, sự kém hiệu quả trong việc điều tiết nhiệt độ hay sự cố về nguồn điện. Việc nhận biết đèn báo lỗi động cơ giúp người lái ô tô có thể kiểm tra và tháo gỡ ngay lập tức những vấn đề tiềm tàng để đảm bảo an toàn cho bản thân và người ngồi sau.",không biết,❌ FAIL,21.58
+Vận tốc âm thanh trong không khí ở điều kiện bình thường là bao nhiêu?,"Tôi xin lỗi, nhưng câu hỏi bạn đưa ra liên quan đến ngữ cảnh không phải về vận tốc âm thanh trong không khí. Ngữ cảnh này chỉ đề cập đến các tiêu chuẩn và yêu cầu đối với tuyến du lịch di chuyển trong 50% thời gian của một ngày và phải phong phú đa dạng. Vận tốc âm thanh trong không khí bình thường ở điều kiện bình thường là khoảng 343 mét/second (1.236 feet/second).",không biết,❌ FAIL,21.55
+Tượng Nữ thần Tự do do quốc gia nào tặng cho nước Mỹ?,Tôi không biết câu trả lời này.,không biết,✅ PASS,11.13

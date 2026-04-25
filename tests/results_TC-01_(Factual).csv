@@ -1,0 +1,74 @@
+﻿Câu hỏi,Kết quả thực tế,Từ khóa mong đợi,Trạng thái,Thời gian xử lý (s)
+"Để tiến hành cài đặt AD DS, công cụ quản lý nào trên Windows Server được sử dụng đầu tiên?","Để tiến hành cài đặt AD DS, công cụ quản lý trên Windows Server đầu tiên là ""Server Manager"".",server manager,✅ PASS,15.76
+"Trước khi cài đặt Domain Controller, địa chỉ IP của máy chủ nên được cấu hình là loại nào?",Địa chỉ IP của máy chủ cần cấu hình là loại IPv4.,ip tĩnh,❌ FAIL,12.17
+Hành động nào cần thực hiện đối với tên máy tính (Computer Name) trước khi triển khai AD DS?,"Hành động cần thực hiện là đổi tên máy tính ở mục Computer name, sau đó nhấp OK.",đổi tên máy tính,✅ PASS,9.93
+Loại cài đặt (Installation Type) mặc định khi thêm Role AD DS là gì?,"Mặc định, khi bạn thêm chức năng Domain Director Services (AD DS) vào Server Manager (Bước 1), nó sẽ tự động chọn cài đặt chế độ không giới hạn (Unlimited).",role-based or feature-based installation,❌ FAIL,12.51
+Role nào cần được check chọn trong danh sách Server Roles để cài đặt?,Active Directory Domain Services cần được check chọn trong danh sách Server Roles.,active directory domain services,✅ PASS,6.26
+Tùy chọn nào được tự động thêm vào khi chọn cài đặt role AD DS?,"Khi chọn cài đặt role Active Directory Domain Services (AD DS), hệ thống sẽ tự động thêm tùy chọn ""Add a new domain controller to an existing forest"" (thêm một ADC vào một rừng có sẵn) vào phần tùy chọn Deployment Operation.",add features,❌ FAIL,17.03
+Nút nào được nhấn ở bước cuối cùng của wizard để bắt đầu quá trình cài đặt role?,"Nút ""Finish"" được nhấn ở bước cuối cùng của Wizard để bắt đầu quá trình cài đặt role.",install,❌ FAIL,10.45
+"Sau khi cài đặt xong role AD DS, liên kết nào xuất hiện để bắt đầu cấu hình hệ thống?","Sau khi cài đặt xong Role Active Directory Domain Services (AD DS), màn hình Deployment Configuration sẽ xuất hiện để cấu hình hệ thống.",promote this server to a domain controller,❌ FAIL,11.24
+"Trong quá trình Deployment Configuration, nếu đây là DC đầu tiên của hệ thống, ta chọn tùy chọn nào?","Nếu đây là DC đầu tiên của hệ thống, ta chọn tùy chọn Add a new domain controller to an existing domain.",add a new forest,❌ FAIL,14.4
+Tùy chọn 'Add a domain controller to an existing domain' được sử dụng với mục đích gì?,Tùy chọn 'Add a domain controller to an existing domain' được sử dụng để triển khai một máy chủ Active Directory vào một miền hiện có.,thêm dc vào domain đã có,❌ FAIL,14.69
+Root domain name được nhập vào cần tuân theo định dạng nào?,Tên root domain phải bắt đầu bằng chữ cái hoa.,fqdn,❌ FAIL,6.47
+Mức chức năng của toàn bộ hệ thống rừng được gọi là gì?,"Mức chức năng của toàn bộ hệ thống rừng được gọi là ""Universal Group"".",forest functional level,❌ FAIL,14.01
+Mức chức năng của tên miền hiện tại được gọi là gì?,Tên miền hiện tại không có thông tin chức năng cụ thể được cung cấp trong ngữ cảnh.,domain functional level,❌ FAIL,12.87
+Dịch vụ phân giải tên miền nào bắt buộc phải có và thường cài đặt kèm với AD DS?,"Dịch vụ ""Global Catalog"" là giao dịch cho Active Directory Domain Services (AD DS).",dns server,❌ FAIL,14.1
+DC đầu tiên trong một forest bắt buộc phải giữ vai trò gì?,DC đầu tiên trong một forest sẽ phải là RODC (Read-Only Domain Controller).,global catalog,❌ FAIL,13.6
+DSRM trong bước cấu hình Domain Controller Options là viết tắt của từ gì?,DSRM trong bước cấu hình Domain Controller Options là viết tắt của Từ Mode Restore Directory Services.,directory services restore mode,❌ FAIL,14.33
+Mật khẩu DSRM được sử dụng trong trường hợp nào?,Mật khẩu DSRM được sử dụng trong trường hợp khôi phục Active Directory (AD) ở chế độ Restore Mode. Đây là một phương thức để tạo điều kiện cho quá trình khôi phục AD khi có vấn đề với máy chủ.,khôi phục dịch vụ thư mục,❌ FAIL,10.55
+Có thể bỏ qua cảnh báo 'A delegation for this DNS server cannot be created' nếu điều kiện gì xảy ra?,"Để có thể bỏ qua cảnh báo ""A delegation for this DNS server cannot be created"", cần đảm bảo rằng:
+
+1. DNS Server 192.168.1.2 đã được cấu hình để hoạt động như một DNS Forwarder, đồng thời nó phải là thành viên của miền qtm.com.
+2. Các máy trạm chạy Windows 10 trên mạng đều có IP cấu hình từ DNS Server (địa chỉ IP 192.168.1.100) và đã kết nối vào miền thông qua Preferred DNS Server là địa chỉ IPv4 của Domain Controller (DC).
+3. Các máy trạm cũng cần được cài đặt lại Internet Settings hoặc Reset Network Adapter để đảm bảo hoạt động chính xác.
+4. Không có bất kỳ vấn đề nào về mạng giữa các máy, bao gồm việc cấu hình IP và kết nối VLAN.
+
+Vì vậy, nếu tất cả điều kiện này đều được đáp ứng, bạn có thể bỏ qua cảnh báo ""A delegation for this DNS server cannot be created"" mà không cần làm gì khác.",chưa có vùng dns được cấu hình trước đó,❌ FAIL,26.86
+NetBIOS domain name do hệ thống tự sinh ra có độ dài tối đa là bao nhiêu ký tự?,NetBIOS domain name do hệ thống tự sinh ra không có giới hạn về độ dài.,15 ký tự,❌ FAIL,9.78
+Đường dẫn mặc định lưu trữ cơ sở dữ liệu (Database folder) của AD DS là gì?,"Đường dẫn mặc định lưu trữ cơ sở dữ liệu (Database folder) của Active Directory Domain Services (AD DS) thường được đặt vào một thư mục chính xác, thường nằm trong thư mục ""C:\Windows\System32\config"".",c:\windows\ntds,❌ FAIL,12.97
+Đường dẫn mặc định lưu trữ tệp nhật ký (Log files) của AD DS là gì?,Đường dẫn mặc định lưu trữ tệp nhật ký (Log files) của Active Directory Domain Services (AD DS) nằm ở thư mục `SYSTEM32\TEMP`.,c:\windows\ntds,❌ FAIL,9.36
+Đường dẫn mặc định lưu trữ thư mục hệ thống của AD DS là gì?,"Đường dẫn mặc định lưu trữ thư mục hệ thống của Active Directory Domain Services (AD DS) thường sẽ là:
+
+- Cài đặt trong phân vùng root của ổ đĩa có Active Directory Domain Services được cài đặt.
+
+- Đường dẫn này thường là: ""C:\Windows\System32\Group Policy""
+
+Nếu chưa thiết lập cụ thể, bạn nên trỏ đường dẫn lại đây để đảm bảo hệ thống hoạt động đúng cách.",c:\windows\sysvol,❌ FAIL,16.24
+Thư mục SYSVOL chủ yếu được sử dụng để lưu trữ những thành phần nào?,"SYSVOL là thư mục chính trong hệ thống Active Directory và thường chứa các file cấu hình cấu trúc mạng, tài liệu cần chia sẻ giữa máy tính trong mạng và thông tin kết nối thiết bị.",group policy objects và scripts,❌ FAIL,9.93
+Tên của tệp cơ sở dữ liệu chính của Active Directory là gì?,Tên của tệp cơ sở dữ liệu chính của Active Directory là *schema*.,ntds.dit,❌ FAIL,7.37
+Giai đoạn hệ thống tự động kiểm tra xem máy chủ có đủ điều kiện để nâng cấp lên DC không gọi là gì?,"Giai đoạn này gọi là ""Prerequisites Check"".",prerequisites check,✅ PASS,10.19
+Thông báo nào xuất hiện khi máy chủ đáp ứng mọi điều kiện nâng cấp AD DS?,Thông báo All prerequisites check passed successfully.,all prerequisite checks passed successfully,❌ FAIL,12.36
+"Sau khi nhấn Install và hoàn tất việc nâng cấp Domain Controller, máy chủ sẽ tự động làm gì?","Sau khi nhấn ""Install"" và hoàn tất việc nâng cấp Domain Controller, máy chủ sẽ tự động khởi động lại để hoàn thành quá trình xây dựng Active Directory Domain Services.",khởi động lại,✅ PASS,13.12
+Định dạng mặc định để đăng nhập bằng tài khoản Administrator vào domain sau khi khởi động lại là gì?,"Khi khởi động lại, người dùng sẽ được yêu cầu đăng nhập với tài khoản người dùng miền (domain user account) hoặc tài khoản quản trị viên Active Directory (Admin).",netbios_domain_name\administrator,❌ FAIL,10.57
+Quá trình hạ cấp một Domain Controller về lại máy chủ bình thường được gọi là gì?,"Quá trình hạ cấp một Domain Controller về lại máy server bình thường được gọi là ""rehoming"".",demote,❌ FAIL,13.19
+Lệnh cmd nào thường được dùng để kiểm tra xem DNS có phân giải đúng domain hay không?,"Lệnh cmd thường được sử dụng để kiểm tra xem DNS có phân giải đúng domain hay không là:
+
+```cmd
+nslookup [domain-name]
+```
+
+Ví dụ: `nslookup example.com`",nslookup,✅ PASS,12.58
+Nhóm bảo mật mặc định nào có quyền hạn cao nhất trong một domain?,Nhóm bảo mật mặc định với quyền hạn cao nhất trong một domain là Enterprise Admins.,domain admins,❌ FAIL,11.2
+Nhóm bảo mật nào có quyền hạn cao nhất trên toàn bộ forest?,Global group.,enterprise admins,❌ FAIL,11.24
+"Công cụ quản lý người dùng, máy tính và các nhóm trong AD DS có tên là gì?","Active Directory Domain Services (AD DS) bao gồm công cụ quản lý người dùng, máy tính và các nhóm thông qua một cấu trúc dữ liệu gọi là Active Directory.",active directory users and computers,❌ FAIL,15.26
+Công cụ nào được sử dụng để quản lý các chính sách nhóm (GPO)?,Công cụ được sử dụng để quản lý các chính sách nhóm (GPO) là Group Policy.,group policy management console,❌ FAIL,11.54
+Công cụ nào dùng để quản lý các site và cấu hình đồng bộ (replication)?,Công cụ sử dụng để quản lý các site và cấu hình đồng bộ là Active Directory Domain Services.,active directory sites and services,❌ FAIL,9.24
+Công cụ nào cung cấp giao diện hiện đại hơn thay thế dần cho ADUC để quản lý đối tượng AD?,"Dùng Active Directory Users and Computers (ADUC) 1.0 để quản lý đối tượng AD đã qua thời gian sử dụng, nhưng công cụ tương đương được nhắc đến là PowerShell, hiện đại hơn và cung cấp nhiều chức năng hơn.",active directory administrative center,❌ FAIL,21.82
+Giao thức xác thực mặc định và an toàn nhất được sử dụng trong Active Directory là gì?,Giao thức xác thực mặc định và an toàn nhất được sử dụng trong Active Directory là Kerberos.,kerberos,✅ PASS,10.7
+Giao thức nào được AD DS sử dụng để truy vấn và sửa đổi dữ liệu hệ thống thư mục?,Active Directory Domain Services (AD DS) sử dụng giao thức LDAP (Lightweight Directory Access Protocol) để truy vấn và sửa đổi dữ liệu hệ thống thư mục.,ldap,✅ PASS,18.18
+Cổng kết nối (Port) mặc định của giao thức LDAP là bao nhiêu?,Không biết.,389,❌ FAIL,12.04
+Cổng kết nối (Port) mặc định của giao thức LDAPS (LDAP over SSL) là bao nhiêu?,Không biết.,636,❌ FAIL,10.06
+Trung tâm phân phối khóa trong giao thức Kerberos được gọi tắt là gì?,Tôi không biết.,kdc,❌ FAIL,9.03
+Tên gọi của mô hình triển khai nếu công ty muốn xây dựng hệ thống AD DS có khả năng chịu lỗi (chết 1 server vẫn chạy)?,"Tên gọi của mô hình triển khai khi công ty muốn xây dựng hệ thống Active Directory Domain Services (AD DS) có khả năng chịu lỗi là ""Child Domain"".
+
+Dựa trên thông tin cung cấp trong ngữ cảnh, đây là một cấu trúc độc lập được xây dựng bên ngoài Forest gốc của tổ chức. Một Child Domain hoạt động tốt khi có thể tiếp tục hoạt động và đảm nhận quản lý nội dung AD sau sự cố đối với máy chủ Active Directory duy nhất bị lỗi.",additional domain controller,❌ FAIL,21.87
+Có thể sử dụng môi trường nào thay thế GUI để cài đặt và cấu hình AD DS nhanh chóng hơn?,"Chương 4 của sách giáo trình cho thấy có khả năng sử dụng Active Directory Community Server (AD CS) thay thế các Role (vị trí, chức năng) cần thiết để triển khai Active Directory Domain Services (AD DS). Đây là phương pháp không yêu cầu phải kết nối mạng đến máy chủ Active Directory, giảm thời gian cài đặt và cấu hình.",powershell,❌ FAIL,16.83
+Lệnh PowerShell dùng để cài đặt Role AD DS là gì?,"Lệnh PowerShell dùng để cài đặt Role AD DS là:
+
+Add-Computer -Role DomainController -Domain <đường dẫn>",install-windowsfeature -name ad-domain-services,❌ FAIL,4.85
+Tính năng nào cho phép cấu hình một máy chủ từ xa thông qua Server Manager?,"Tính năng cho phép cấu hình một máy chủ từ xa thông qua Server Manager là ""Add Roles and Features"".",remote server administration tools,❌ FAIL,9.26
+Một forest mới tạo ra sẽ có bao nhiêu domain mặc định ở mức root?,"Một forest mới tạo ra sẽ không có bất kỳ domain nào mặc định.forest chỉ cung cấp cho bạn cơ hội để bắt đầu xây dựng một hệ thống Active Directory hoàn chỉnh, bao gồm cả các domain và máy chủ quản lý chúng.",1,❌ FAIL,18.43
+Phân vùng (Partition) nào trong cơ sở dữ liệu AD chứa thông tin về cấu trúc logic của toàn bộ forest?,"Phần vùng trong cơ sở dữ liệu Active Directory AD là ""Forest Master Partition"".",configuration partition,❌ FAIL,14.72
+Phân vùng (Partition) nào chứa định nghĩa các lớp (classes) và thuộc tính (attributes) của AD?,"Chương trình triển khai Active Directory Domain Services không đề cập đến phân vùng (partition) cụ thể chứa định nghĩa các lớp (classes) và thuộc tính (attributes) của Active Directory. Đây là thông tin liên quan đến cấu trúc hệ thống quản lý tài nguyên và chính sách trên miền, và chúng được lưu trữ trong cơ sở dữ liệu Active Directory.",schema partition,❌ FAIL,19.23
+Có thể đổi mật khẩu DSRM sau khi đã cài đặt xong AD DS không?,"Theo ngữ cảnh, có thể đổi lại mật khẩu DSRM sau khi đã cài đặt xong Active Directory Domain Services (AD DS). Tuy nhiên, cần chú ý việc nhập mật khẩu đúng quy định cho dù bạn có thay đổi nó trước đó.",có,✅ PASS,12.41
+Lệnh nào được dùng trên giao diện command line để thay đổi mật khẩu DSRM?,"Bạn nhập vào mật khẩu trong mục Type the Directory Services Restore Mode (DSRM) password. Lưu ý, mật khẩu này phải có ít nhất 7 ký tự và bao gồm cả chữ hoa, thường và số. Sau đó chọn Next để tiếp tục.",ntdsutil,❌ FAIL,9.57
