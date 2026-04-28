@@ -12,7 +12,6 @@ if not API_KEY:
 
 # 2. Cấu hình Gemini API
 genai.configure(api_key=API_KEY)
-# Sử dụng model flash vì nó nhẹ, tốc độ cao và cực kỳ phù hợp cho tác vụ chấm điểm (Classification)
 judge_model = genai.GenerativeModel('models/gemini-2.5-flash-lite')
 
 def check_hallucination_with_gemini(context: str, answer: str) -> int:
