@@ -55,7 +55,7 @@ print("⏳ Khởi tạo Model Embedding (Có thể mất chút thời gian)...")
 embedder = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-mpnet-base-v2")
 
 # CHÚ Ý: Đổi tên file PDF của em cho khớp với dòng này
-file_path = "project_report_final.pdf" 
+file_path = "data/project_report_final.pdf" 
 print(f"📄 Đang đọc và băm tài liệu: {file_path} ...")
 
 try:
